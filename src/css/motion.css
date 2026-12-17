@@ -1,7 +1,7 @@
 /* ---------- Небо и передний план ---------- */
 @keyframes twinkle {
   from {
-    opacity: calc(var(--tw) * 0.35);
+    opacity: calc(var(--tw) * 0.32);
     transform: scale(0.85);
   }
   to {
@@ -25,11 +25,11 @@
     transform: translate(0, 0) scale(0.5);
   }
   18% {
-    opacity: 0.34;
+    opacity: 0.36;
   }
   100% {
     opacity: 0;
-    transform: translate(-26px, -96px) scale(2.1);
+    transform: translate(-28px, -98px) scale(2.1);
   }
 }
 
@@ -44,12 +44,12 @@
 
 @keyframes lampFlicker {
   from {
-    opacity: 0.92;
-    filter: drop-shadow(0 10px 16px rgba(4, 8, 18, 0.4));
+    opacity: 0.93;
+    filter: drop-shadow(0 10px 16px rgba(3, 9, 11, 0.42));
   }
   to {
     opacity: 1;
-    filter: drop-shadow(0 10px 16px rgba(4, 8, 18, 0.4)) drop-shadow(0 0 18px rgba(255, 197, 110, 0.35));
+    filter: drop-shadow(0 10px 16px rgba(3, 9, 11, 0.42)) drop-shadow(0 0 18px rgba(243, 178, 78, 0.35));
   }
 }
 
@@ -58,9 +58,9 @@
   0% {
     transform: scale(1);
   }
-  35% {
-    transform: scale(1.12);
-    filter: brightness(1.25);
+  38% {
+    transform: scale(1.13);
+    filter: brightness(1.22);
   }
   100% {
     transform: scale(1);
@@ -101,7 +101,7 @@
     filter: drop-shadow(0 0 8px rgba(255, 214, 130, 0.85));
   }
   to {
-    filter: drop-shadow(0 0 16px rgba(255, 214, 130, 1)) drop-shadow(0 0 30px rgba(255, 197, 110, 0.6));
+    filter: drop-shadow(0 0 16px rgba(255, 214, 130, 1)) drop-shadow(0 0 32px rgba(243, 178, 78, 0.65));
   }
 }
 
@@ -122,19 +122,19 @@
 
 /* ---------- Анимации внутри зажжённых сценок ---------- */
 .window.is-lit .sc-steam {
-  animation: steamRise 3.2s ease-in-out infinite;
+  animation: steamRise 3.4s ease-in-out infinite;
 }
 
 .window.is-lit .sc-steam--2 {
-  animation-delay: -1.2s;
+  animation-delay: -1.3s;
 }
 
 .window.is-lit .sc-steam--3 {
-  animation-delay: -0.6s;
+  animation-delay: -0.7s;
 }
 
 .window.is-lit .sc-steam--4 {
-  animation-delay: -1.9s;
+  animation-delay: -2s;
 }
 
 @keyframes steamRise {
@@ -152,9 +152,9 @@
 }
 
 .window.is-lit .sc-cat__tail {
-  animation: tailSway 3.4s ease-in-out infinite alternate;
+  animation: tailSway 3.6s ease-in-out infinite alternate;
   transform-box: view-box;
-  transform-origin: 72px 85px;
+  transform-origin: 72px 90px;
 }
 
 @keyframes tailSway {
@@ -167,7 +167,7 @@
 }
 
 .window.is-lit .sc-cat__body {
-  animation: catBreathe 3.6s ease-in-out infinite alternate;
+  animation: catBreathe 3.8s ease-in-out infinite alternate;
   transform-box: fill-box;
   transform-origin: center bottom;
 }
@@ -182,15 +182,15 @@
 }
 
 .window.is-lit .sc-orn {
-  animation: ornGlow 2.4s ease-in-out infinite alternate;
+  animation: ornGlow 2.6s ease-in-out infinite alternate;
 }
 
 .window.is-lit .sc-orn--2 {
-  animation-delay: -0.8s;
+  animation-delay: -0.9s;
 }
 
 .window.is-lit .sc-orn--3 {
-  animation-delay: -1.6s;
+  animation-delay: -1.7s;
 }
 
 @keyframes ornGlow {
@@ -213,7 +213,7 @@
 
 @keyframes softTwinkle {
   from {
-    opacity: 0.6;
+    opacity: 0.55;
   }
   to {
     opacity: 1;
@@ -221,7 +221,7 @@
 }
 
 .window.is-lit .sc-beam {
-  animation: beamFlicker 4s ease-in-out infinite alternate;
+  animation: beamFlicker 4.2s ease-in-out infinite alternate;
 }
 
 @keyframes beamFlicker {
@@ -234,7 +234,7 @@
 }
 
 .window.is-lit .sc-needles {
-  animation: knitRock 1.8s ease-in-out infinite alternate;
+  animation: knitRock 1.9s ease-in-out infinite alternate;
   transform-box: view-box;
   transform-origin: 50px 72px;
 }
@@ -249,7 +249,7 @@
 }
 
 .window.is-lit .sc-bird {
-  animation: birdBob 2.6s ease-in-out infinite alternate;
+  animation: birdBob 2.8s ease-in-out infinite alternate;
 }
 
 @keyframes birdBob {
@@ -257,14 +257,14 @@
     transform: translateY(0);
   }
   to {
-    transform: translateY(-2.5px);
+    transform: translateY(-2.4px);
   }
 }
 
 .window.is-lit .sc-flame {
-  animation: flameFlicker 1.5s ease-in-out infinite alternate;
+  animation: flameFlicker 1.6s ease-in-out infinite alternate;
   transform-box: view-box;
-  transform-origin: 50px 55px;
+  transform-origin: 50px 58px;
 }
 
 @keyframes flameFlicker {
@@ -283,14 +283,14 @@
 }
 
 .window.is-lit .sc-halo {
-  animation: haloFlicker 2.4s ease-in-out infinite alternate;
+  animation: haloFlicker 2.5s ease-in-out infinite alternate;
   transform-box: fill-box;
   transform-origin: center;
 }
 
 @keyframes haloFlicker {
   from {
-    opacity: 0.78;
+    opacity: 0.76;
     transform: scale(0.96);
   }
   to {
@@ -300,9 +300,9 @@
 }
 
 .window.is-lit .sc-arm {
-  animation: waveArm 1.7s ease-in-out infinite alternate;
+  animation: waveArm 1.8s ease-in-out infinite alternate;
   transform-box: view-box;
-  transform-origin: 56px 64px;
+  transform-origin: 56px 65px;
 }
 
 @keyframes waveArm {
@@ -315,7 +315,7 @@
 }
 
 .window.is-lit .sc-guitar {
-  animation: guitarRock 1.4s ease-in-out infinite alternate;
+  animation: guitarRock 1.5s ease-in-out infinite alternate;
   transform-box: view-box;
   transform-origin: 50px 80px;
 }
@@ -330,11 +330,11 @@
 }
 
 .window.is-lit .sc-note {
-  animation: noteFloat 2.8s ease-in-out infinite;
+  animation: noteFloat 2.9s ease-in-out infinite;
 }
 
 .window.is-lit .sc-note--2 {
-  animation-delay: -1.3s;
+  animation-delay: -1.4s;
 }
 
 @keyframes noteFloat {
@@ -352,9 +352,9 @@
 }
 
 .window.is-lit .sc-quill {
-  animation: quillWrite 2.4s ease-in-out infinite alternate;
+  animation: quillWrite 2.6s ease-in-out infinite alternate;
   transform-box: view-box;
-  transform-origin: 74px 78px;
+  transform-origin: 66px 78px;
 }
 
 @keyframes quillWrite {
@@ -367,7 +367,7 @@
 }
 
 .window.is-lit .sc-star {
-  animation: starSpin 6s ease-in-out infinite alternate;
+  animation: starSpin 6.5s ease-in-out infinite alternate;
   transform-box: view-box;
   transform-origin: 50px 46px;
 }
@@ -382,7 +382,7 @@
 }
 
 .window.is-lit .sc-dice {
-  animation: diceHop 3.2s ease-in-out infinite;
+  animation: diceHop 3.4s ease-in-out infinite;
   transform-box: fill-box;
   transform-origin: center;
 }
@@ -399,7 +399,7 @@
 }
 
 .window.is-lit .sc-dot {
-  animation: dotTwinkle 2.6s ease-in-out infinite alternate;
+  animation: dotTwinkle 2.7s ease-in-out infinite alternate;
 }
 
 .window.is-lit .sc-dot--2 {
@@ -407,7 +407,7 @@
 }
 
 .window.is-lit .sc-dot--3 {
-  animation-delay: -1.7s;
+  animation-delay: -1.8s;
 }
 
 @keyframes dotTwinkle {
@@ -417,6 +417,17 @@
   to {
     opacity: 0.95;
   }
+}
+
+/* Мягкое появление сцены и интерфейса */
+.card .intro,
+.card .progress {
+  transition: opacity 0.8s var(--ease-out-soft);
+}
+
+.card:not(.is-ready) .intro,
+.card:not(.is-ready) .progress {
+  opacity: 0;
 }
 
 /* ---------- Уважение к настройкам движения ---------- */
@@ -444,21 +455,26 @@
   }
 
   .smoke__p {
-    opacity: 0.22;
+    opacity: 0.2;
     transform: translate(-10px, -24px) scale(1.1);
   }
 
   .smoke__p--2 {
-    opacity: 0.16;
+    opacity: 0.14;
     transform: translate(-18px, -44px) scale(1.4);
   }
 
   .smoke__p--3 {
-    opacity: 0.1;
+    opacity: 0.09;
     transform: translate(-24px, -62px) scale(1.6);
   }
 
   .glow {
     display: none;
+  }
+
+  .window:hover,
+  .window:focus-visible {
+    transform: none;
   }
 }

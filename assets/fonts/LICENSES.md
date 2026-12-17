@@ -4,7 +4,7 @@
 
 | Гарнитура | Начертания | Файлы | Лицензия |
 |---|---|---|---|
-| Unbounded | 600, 700 | `unbounded-600-*.woff2`, `unbounded-700-*.woff2` | SIL OFL 1.1 — https://fonts.google.com/specimen/Unbounded/license |
+| Oranienbaum | 400 | `oranienbaum-400-*.woff2` | SIL OFL 1.1 — https://fonts.google.com/specimen/Oranienbaum/license |
 | Golos Text | 400, 500 | `golos-text-400-*.woff2`, `golos-text-500-*.woff2` | SIL OFL 1.1 — https://fonts.google.com/specimen/Golos+Text/license |
 | Lora Italic | 500 | `lora-italic-500-*.woff2` | SIL OFL 1.1 — https://fonts.google.com/specimen/Lora/license |
 

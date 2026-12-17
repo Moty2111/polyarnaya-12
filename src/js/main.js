@@ -1,5 +1,5 @@
 import { APP, HOUSE, LETTER } from './config.js';
-import { qs, clamp, prefersReducedMotion } from './utils.js';
+import { qs, prefersReducedMotion } from './utils.js';
 import { createStorage } from './storage.js';
 import { readParams, buildShareUrl, syncUrl } from './personalize.js';
 import { createState } from './state.js';
@@ -8,7 +8,6 @@ import { createProgress } from './progress.js';
 import { createFinale } from './finale.js';
 import { createLetter } from './letter.js';
 import { createGift } from './gift.js';
-import { createAudio } from './audio.js';
 import { createSnow } from './snow.js';
 import { createScene } from './scene.js';
 import { shareLink } from './share.js';
@@ -48,10 +47,10 @@ function buildRecesses() {
   };
   HOUSE.windows.forEach((w) => {
     const g = make('g', {});
-    g.appendChild(make('rect', { x: w.x - 6, y: w.y - 6, width: w.w + 12, height: w.h + 12, rx: 4, fill: '#0A1222' }));
-    g.appendChild(make('rect', { x: w.x - 10, y: w.y + w.h + 3, width: w.w + 20, height: 9, rx: 3.5, fill: '#E6EFF8' }));
-    g.appendChild(make('rect', { x: w.x - 5, y: w.y + w.h - 1, width: w.w * 0.46, height: 5.5, rx: 2.75, fill: '#FBF6EC' }));
-    g.appendChild(make('rect', { x: w.x + w.w * 0.58, y: w.y + w.h + 1, width: w.w * 0.32, height: 4, rx: 2, fill: '#FBF6EC' }));
+    g.appendChild(make('rect', { x: w.x - 6, y: w.y - 6, width: w.w + 12, height: w.h + 12, rx: 4, fill: '#081418' }));
+    g.appendChild(make('rect', { x: w.x - 10, y: w.y + w.h + 3, width: w.w + 20, height: 9, rx: 3.5, fill: '#e0d2b8' }));
+    g.appendChild(make('rect', { x: w.x - 5, y: w.y + w.h - 1, width: w.w * 0.46, height: 5.5, rx: 2.75, fill: '#fbf6ec' }));
+    g.appendChild(make('rect', { x: w.x + w.w * 0.58, y: w.y + w.h + 1, width: w.w * 0.32, height: 4, rx: 2, fill: '#fbf6ec' }));
     group.appendChild(g);
   });
 }
@@ -89,7 +88,6 @@ function toast(message) {
 buildStars();
 buildRecesses();
 
-const audio = createAudio();
 const sceneLight = createScene(card);
 const snowBack = createSnow(qs('#snowBack'), {
   count: 54,
@@ -115,32 +113,6 @@ const noteWish = qs('#noteWish');
 const noteMeta = qs('#noteMeta');
 let noteHideTimer = 0;
 let noteAutoTimer = 0;
-let activeNoteBtn = null;
-
-function positionNote(btn) {
-  if (!note || !btn) return;
-  if (window.matchMedia('(max-width: 760px)').matches) {
-    note.style.removeProperty('left');
-    note.style.removeProperty('top');
-    return;
-  }
-  const rect = btn.getBoundingClientRect();
-  const houseRect = qs('#houseWrap')?.getBoundingClientRect();
-  const nw = note.offsetWidth || 292;
-  const nh = note.offsetHeight || 160;
-  let left = rect.right + 20;
-  if (houseRect && houseRect.right + 20 + nw <= window.innerWidth - 14) {
-    left = houseRect.right + 20;
-  } else if (houseRect && houseRect.left - 20 - nw >= 14) {
-    left = houseRect.left - 20 - nw;
-  } else {
-    if (left + nw > window.innerWidth - 16) left = rect.left - nw - 20;
-    if (left < 16) left = clamp(rect.left + rect.width / 2 - nw / 2, 16, window.innerWidth - nw - 16);
-  }
-  const top = clamp(rect.top + rect.height / 2 - nh / 2, 86, window.innerHeight - nh - 100);
-  note.style.left = `${Math.round(left)}px`;
-  note.style.top = `${Math.round(top)}px`;
-}
 
 function hideNote() {
   if (!note) return;
@@ -148,13 +120,12 @@ function hideNote() {
   window.clearTimeout(noteAutoTimer);
   note.classList.remove('is-open');
   card.classList.remove('note-open');
-  activeNoteBtn = null;
   noteHideTimer = window.setTimeout(() => {
     note.hidden = true;
   }, reduced ? 0 : 240);
 }
 
-function showNote(id, btn, isReplay = false) {
+function showNote(id, isReplay = false) {
   if (!note) return;
   const data = HOUSE.windows.find((w) => w.id === id);
   if (!data) return;
@@ -164,9 +135,7 @@ function showNote(id, btn, isReplay = false) {
   noteWish.textContent = data.wish;
   noteMeta.textContent = data.short;
   note.hidden = false;
-  activeNoteBtn = btn;
   card.classList.add('note-open');
-  positionNote(btn);
   requestAnimationFrame(() => note.classList.add('is-open'));
   noteAutoTimer = window.setTimeout(hideNote, 15000);
 }
@@ -208,9 +177,8 @@ function resetAll() {
   letter?.close({ silent: true });
   snowBack.setFinale(false);
   snowFront.setFinale(false);
-  if (state.soundOn) audio.playReset();
   toast('Окна снова погасли — зажгите их, когда захотите');
-  windows.getButton(1)?.focus({ preventScroll: true });
+  requestAnimationFrame(() => windows.getButton(1)?.focus({ preventScroll: true }));
 }
 
 async function shareCurrent() {
@@ -248,58 +216,32 @@ const windows = createWindows({
   onActivate: handleWindow,
 });
 
-function handleWindow(id, btn) {
+function handleWindow(id) {
   const result = state.lightWindow(id);
   if (result === 'replay' || result === 'invalid') {
     if (result === 'replay') {
       windows.replay(id);
-      if (state.soundOn) audio.playWindow(id);
-      showNote(id, btn, true);
+      showNote(id, true);
     }
     return;
   }
   if (result === 'lit' || result === 'all') {
     windows.light(id);
-    if (state.soundOn) audio.playWindow(id);
     progress.update(state.count, { finale: false });
     if (result === 'all') {
-      showNote(id, btn);
       progress.update(12, { finale: true });
       hideNote();
       snowBack.setFinale(true);
       snowFront.setFinale(true);
-      if (state.soundOn) audio.playFinale();
       window.clearTimeout(finaleTimer);
       finaleTimer = window.setTimeout(() => finale.start(), reduced ? 120 : 520);
     } else {
-      showNote(id, btn);
+      showNote(id);
     }
   }
 }
 
 /* ---------- Восстановление прогресса ---------- */
-const soundToggle = qs('#soundToggle');
-function syncSoundUi() {
-  if (!soundToggle) return;
-  soundToggle.classList.toggle('is-on', state.soundOn);
-  soundToggle.setAttribute('aria-pressed', String(state.soundOn));
-  soundToggle.setAttribute('aria-label', state.soundOn ? 'Звук включён. Выключить звук' : 'Звук выключен. Включить звук');
-}
-syncSoundUi();
-
-soundToggle?.addEventListener('click', () => {
-  const next = !state.soundOn;
-  state.setSound(next);
-  syncSoundUi();
-  if (next) {
-    audio.playToggle();
-    toast('Звук включён — у каждого окна своя нота');
-  } else {
-    audio.suspend();
-    toast('Звук выключен');
-  }
-});
-
 if (saved && state.count > 0) {
   Array.from(state.lit).forEach((id) => windows.light(id, { instant: true }));
   if (state.count === 12) {
@@ -332,17 +274,8 @@ startAmbient();
 card.classList.add('is-ready');
 
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    stopAmbient();
-    audio.suspend();
-  } else {
-    startAmbient();
-    if (state.soundOn) audio.resume();
-  }
-});
-
-window.addEventListener('resize', () => {
-  if (activeNoteBtn && note && !note.hidden) positionNote(activeNoteBtn);
+  if (document.hidden) stopAmbient();
+  else startAmbient();
 });
 
 document.addEventListener('keydown', (event) => {

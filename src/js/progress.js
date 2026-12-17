@@ -20,7 +20,7 @@ export function createProgress({ dotsEl, textEl, hintEl, letterBtn }) {
     dots.forEach((dot, index) => {
       dot.classList.toggle('is-lit', index < count);
     });
-    if (count !== lastCount) {
+    if (count !== lastCount || finale !== Boolean(lastFinale)) {
       textEl.textContent = finale ? HINTS.done : PROGRESS_TEXT(count);
       lastCount = count;
     }
@@ -35,6 +35,7 @@ export function createProgress({ dotsEl, textEl, hintEl, letterBtn }) {
       hintEl.hidden = true;
     }
     document.body.classList.toggle('has-progress', count > 0);
+    document.body.classList.toggle('has-letter', finale);
     document.body.style.setProperty('--lit', (count / 12).toFixed(3));
     if (finale !== lastFinale || finale) {
       letterBtn.hidden = !finale;

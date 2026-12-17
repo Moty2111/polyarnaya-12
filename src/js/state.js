@@ -1,10 +1,9 @@
-// Единственный источник истины: фаза сцены, зажжённые окна, звук и сохранение прогресса.
+// Единственный источник истины: фаза сцены, зажжённые окна и сохранение прогресса.
 
 const VALID = new Set(Array.from({ length: 12 }, (_, i) => i + 1));
 
 export function createState({ storage, saved }) {
   const lit = new Set((saved?.lit || []).filter((id) => VALID.has(id)));
-  let soundOn = Boolean(saved?.soundOn);
   let letterSeen = Boolean(saved?.letterSeen);
   let phase = lit.size === 12 ? 'finale' : lit.size > 0 ? 'playing' : 'intro';
 
@@ -19,7 +18,6 @@ export function createState({ storage, saved }) {
   function persist() {
     storage.save({
       lit: Array.from(lit).sort((a, b) => a - b),
-      soundOn,
       letterSeen,
     });
   }
@@ -39,9 +37,6 @@ export function createState({ storage, saved }) {
     },
     get count() {
       return lit.size;
-    },
-    get soundOn() {
-      return soundOn;
     },
 
     has(id) {
@@ -69,12 +64,6 @@ export function createState({ storage, saved }) {
     markLetterSeen() {
       letterSeen = true;
       persist();
-    },
-
-    setSound(on) {
-      soundOn = Boolean(on);
-      persist();
-      emit('sound', { on: soundOn });
     },
 
     reset() {

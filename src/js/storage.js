@@ -27,7 +27,6 @@ export function createStorage(key, version) {
           : [];
         return {
           lit,
-          soundOn: Boolean(data.soundOn),
           letterSeen: Boolean(data.letterSeen),
         };
       } catch {

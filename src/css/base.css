@@ -13,11 +13,11 @@ body {
   margin: 0;
   min-height: 100svh;
   overflow: hidden;
-  background: #101827;
+  background: #0a171b;
   color: var(--paper);
   font-family: var(--font-body);
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -46,8 +46,13 @@ svg {
 }
 
 :focus-visible {
-  outline: 3px solid var(--amber);
+  outline: 2px solid var(--amber);
   outline-offset: 3px;
+  border-radius: 2px;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .svg-defs {
@@ -75,7 +80,7 @@ svg {
   left: 50%;
   z-index: 110;
   padding: 10px 18px;
-  border-radius: 10px;
+  border-radius: 6px;
   background: var(--paper);
   color: var(--ink);
   font-weight: 500;
@@ -92,13 +97,13 @@ svg {
 .sky {
   position: fixed;
   inset: 0;
-  z-index: var(--z-sky);
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(110% 75% at 50% 104%, #2b4064 0%, rgba(36, 53, 83, 0.65) 30%, transparent 62%),
-    radial-gradient(75% 55% at 80% 8%, rgba(56, 82, 122, 0.55), transparent 65%),
-    linear-gradient(180deg, #091120 0%, #101827 46%, #1a2942 100%);
+    radial-gradient(90% 62% at 64% 104%, rgba(66, 126, 116, 0.42) 0%, rgba(40, 88, 86, 0.2) 34%, transparent 64%),
+    radial-gradient(62% 50% at 84% 4%, rgba(54, 112, 108, 0.3), transparent 66%),
+    linear-gradient(180deg, #071317 0%, #0b1d21 42%, #13313a 100%);
   transition: filter 1.6s var(--ease-out-soft);
 }
 
@@ -106,19 +111,19 @@ svg {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(4, 8, 16, 0.55) 100%);
+  background: radial-gradient(125% 95% at 50% 42%, transparent 52%, rgba(3, 9, 11, 0.62) 100%);
 }
 
 .aurora {
   position: absolute;
-  inset: -14% -18% -6%;
+  inset: -16% -20% -6%;
   background:
-    linear-gradient(102deg, transparent 18%, rgba(84, 160, 160, 0.2) 32%, rgba(132, 120, 186, 0.16) 45%, transparent 60%),
-    linear-gradient(78deg, transparent 42%, rgba(86, 168, 170, 0.13) 56%, transparent 72%);
-  filter: blur(30px);
-  opacity: 0.85;
+    linear-gradient(104deg, transparent 14%, rgba(104, 186, 166, 0.17) 30%, rgba(66, 142, 132, 0.1) 44%, transparent 58%),
+    linear-gradient(76deg, transparent 40%, rgba(128, 202, 182, 0.1) 56%, transparent 72%);
+  filter: blur(34px);
+  opacity: 0.9;
   transform-origin: center;
-  animation: auroraDrift 24s ease-in-out infinite alternate;
+  animation: auroraDrift 26s ease-in-out infinite alternate;
   will-change: transform;
 }
 
@@ -132,15 +137,15 @@ svg {
   width: var(--s);
   height: var(--s);
   border-radius: 50%;
-  background: #eaf2fb;
+  background: #f3ecdc;
   opacity: var(--tw);
-  box-shadow: 0 0 6px rgba(234, 242, 251, 0.55);
+  box-shadow: 0 0 6px rgba(243, 236, 220, 0.5);
   animation: twinkle var(--dur) ease-in-out var(--d) infinite alternate;
 }
 
 .star--big {
-  background: #fff3da;
-  box-shadow: 0 0 10px rgba(255, 231, 179, 0.85);
+  background: #ffeccb;
+  box-shadow: 0 0 12px rgba(255, 231, 179, 0.85);
 }
 
 .star--big::before,
@@ -149,27 +154,27 @@ svg {
   position: absolute;
   left: 50%;
   top: 50%;
-  background: rgba(255, 243, 218, 0.8);
+  background: rgba(255, 236, 203, 0.75);
   transform: translate(-50%, -50%);
 }
 
 .star--big::before {
-  width: calc(var(--s) * 5);
+  width: calc(var(--s) * 5.5);
   height: 1px;
 }
 
 .star--big::after {
   width: 1px;
-  height: calc(var(--s) * 5);
+  height: calc(var(--s) * 5.5);
 }
 
 .moon {
   position: absolute;
-  right: 7%;
-  top: 8%;
-  width: clamp(72px, 8.5vw, 122px);
-  opacity: 0.95;
-  filter: drop-shadow(0 0 24px rgba(243, 231, 211, 0.3));
+  right: 6.5%;
+  top: 9%;
+  width: clamp(68px, 8vw, 118px);
+  opacity: 0.96;
+  filter: drop-shadow(0 0 26px rgba(246, 239, 223, 0.25));
 }
 
 /* Бумажное зерно поверх сцены */
@@ -178,14 +183,14 @@ svg {
   inset: 0;
   z-index: 55;
   pointer-events: none;
-  opacity: 0.07;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  opacity: 0.055;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
   background-size: 220px 220px;
 }
 
-body.is-modal-open .stage,
-body.is-modal-open .masthead,
-body.is-modal-open .top-actions {
+body.is-modal-open .topbar,
+body.is-modal-open .panel,
+body.is-modal-open .stage {
   pointer-events: none;
 }

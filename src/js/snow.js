@@ -63,8 +63,8 @@ export function createSnow(canvas, options = {}) {
 
   function color(alphaValue) {
     return finale && warmOnFinale
-      ? `rgba(255, 236, 198, ${alphaValue})`
-      : `rgba(232, 241, 252, ${alphaValue})`;
+      ? `rgba(255, 231, 179, ${alphaValue})`
+      : `rgba(243, 236, 220, ${alphaValue})`;
   }
 
   function drawFlake(p) {

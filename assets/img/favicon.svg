@@ -1,20 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#101827"/>
-  <circle cx="32" cy="16" r="2" fill="#F3E7D3" opacity=".8"/>
-  <circle cx="15" cy="24" r="1.4" fill="#F3E7D3" opacity=".6"/>
-  <circle cx="50" cy="22" r="1.6" fill="#F3E7D3" opacity=".7"/>
-  <rect x="16" y="20" width="32" height="34" rx="3" fill="#3B2A21"/>
-  <rect x="20" y="24" width="24" height="26" fill="#FFC56E"/>
-  <rect x="20" y="24" width="24" height="26" fill="url(#g)"/>
+  <rect width="64" height="64" rx="12" fill="#0A171B"/>
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFE7B3"/>
-      <stop offset="1" stop-color="#F2A34F"/>
+      <stop offset="1" stop-color="#F3B24E"/>
     </linearGradient>
   </defs>
-  <path d="M32 27 L34.2 33.8 L41 36 L34.2 38.2 L32 45 L29.8 38.2 L23 36 L29.8 33.8 Z" fill="#FFF8EC"/>
-  <rect x="31" y="24" width="2" height="26" fill="#4A2E1F" opacity=".9"/>
-  <rect x="20" y="36" width="24" height="2" fill="#4A2E1F" opacity=".9"/>
-  <rect x="12" y="54" width="40" height="4" rx="2" fill="#E6EFF8"/>
-  <path d="M32 8 L33.6 12.4 L38 14 L33.6 15.6 L32 20 L30.4 15.6 L26 14 L30.4 12.4 Z" fill="#FFE7B3"/>
+  <circle cx="32" cy="12" r="1.8" fill="#F3ECDC" opacity=".8"/>
+  <circle cx="13" cy="20" r="1.3" fill="#F3ECDC" opacity=".55"/>
+  <circle cx="51" cy="19" r="1.5" fill="#F3ECDC" opacity=".65"/>
+  <path d="M13 27 Q32 15 51 27 L51 31 H13 Z" fill="#F3ECDC"/>
+  <rect x="16" y="30" width="32" height="24" fill="#D2523C"/>
+  <rect x="20" y="33" width="24" height="18" fill="#0A171B"/>
+  <rect x="20" y="33" width="24" height="18" fill="url(#g)"/>
+  <path d="M32 35.5 L34 41 L39.5 42.6 L34 44.2 L32 49.6 L30 44.2 L24.5 42.6 L30 41 Z" fill="#FFF8EC"/>
+  <rect x="31" y="33" width="2" height="18" fill="#7A3A14" opacity=".85"/>
+  <rect x="20" y="41" width="24" height="2" fill="#7A3A14" opacity=".85"/>
+  <rect x="11" y="54" width="42" height="4" rx="2" fill="#B7CBC6"/>
+  <path d="M31 56 Q37 52 44 55 Q38 57 31 56 Z" fill="#FBF6EA"/>
 </svg>

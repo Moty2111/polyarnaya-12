@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Полярная, 12 — новогодняя открытка</title>
   <meta name="description" content="Интерактивная новогодняя открытка: зажгите двенадцать окон зимнего дома и прочитайте письмо с поздравлением.">
-  <meta name="theme-color" content="#101827">
+  <meta name="theme-color" content="#0A171B">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/fonts/unbounded-700-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/oranienbaum-400-cyr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/golos-text-400-cyr.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./src/css/fonts.css">
   <link rel="stylesheet" href="./src/css/tokens.css">
@@ -29,47 +29,47 @@
 <body class="card">
   <a class="skip-link" href="#windows">К окнам дома</a>
 
-  <!-- Общие SVG-определения: градиенты сценок, узоры дома, символ ёлки -->
+  <!-- Общие SVG-определения: градиенты, узор обшивки, символ ели -->
   <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="gLit" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#FFEAC2"/>
-        <stop offset=".55" stop-color="#FFC56E"/>
-        <stop offset="1" stop-color="#EE9A4C"/>
+        <stop offset="0" stop-color="#FFF1D2"/>
+        <stop offset=".5" stop-color="#FBD590"/>
+        <stop offset="1" stop-color="#F1B45F"/>
       </linearGradient>
-      <radialGradient id="gVig" cx=".5" cy=".45" r=".78">
-        <stop offset="0" stop-color="#7A2E0E" stop-opacity="0"/>
-        <stop offset=".68" stop-color="#7A2E0E" stop-opacity="0"/>
-        <stop offset="1" stop-color="#6A260C" stop-opacity=".34"/>
+      <radialGradient id="gVig" cx=".5" cy=".44" r=".8">
+        <stop offset="0" stop-color="#7A3A14" stop-opacity="0"/>
+        <stop offset=".66" stop-color="#7A3A14" stop-opacity="0"/>
+        <stop offset="1" stop-color="#6B3010" stop-opacity=".3"/>
       </radialGradient>
       <radialGradient id="gFlame" cx=".5" cy=".5" r=".5">
-        <stop offset="0" stop-color="#FFE7B3" stop-opacity=".92"/>
-        <stop offset=".45" stop-color="#FFC56E" stop-opacity=".45"/>
-        <stop offset="1" stop-color="#FFC56E" stop-opacity="0"/>
+        <stop offset="0" stop-color="#FFE9BC" stop-opacity=".95"/>
+        <stop offset=".42" stop-color="#F8BE66" stop-opacity=".5"/>
+        <stop offset="1" stop-color="#F3B24E" stop-opacity="0"/>
       </radialGradient>
       <linearGradient id="gHouse" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#2A3B59"/>
-        <stop offset="1" stop-color="#17233A"/>
+        <stop offset="0" stop-color="#25474E"/>
+        <stop offset="1" stop-color="#17323A"/>
       </linearGradient>
       <linearGradient id="gRoof" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#34496B"/>
-        <stop offset="1" stop-color="#1D2B45"/>
+        <stop offset="0" stop-color="#1B3A42"/>
+        <stop offset="1" stop-color="#10262C"/>
       </linearGradient>
       <linearGradient id="gSnow" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#FBF6EC"/>
-        <stop offset="1" stop-color="#CFE0F1"/>
+        <stop offset="0" stop-color="#FAF6EB"/>
+        <stop offset="1" stop-color="#D2DFD9"/>
       </linearGradient>
-      <pattern id="siding" width="12" height="24" patternUnits="userSpaceOnUse">
-        <line x1="0" y1="23" x2="12" y2="23" stroke="#0C1628" stroke-width="1.8" opacity=".55"/>
-        <line x1="0" y1="24.6" x2="12" y2="24.6" stroke="#40597F" stroke-width=".8" opacity=".22"/>
+      <pattern id="siding" width="12" height="22" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="21" x2="12" y2="21" stroke="#0A1A1F" stroke-width="1.7" opacity=".5"/>
+        <line x1="0" y1="22.5" x2="12" y2="22.5" stroke="#5E8288" stroke-width=".8" opacity=".22"/>
       </pattern>
       <symbol id="fir" viewBox="0 0 80 140">
-        <rect x="35" y="112" width="10" height="28" fill="#101A2D"/>
-        <path d="M40 6 L18 50 H62 Z" fill="#16253C"/>
-        <path d="M40 38 L10 86 H70 Z" fill="#142238"/>
-        <path d="M40 70 L2 120 H78 Z" fill="#122034"/>
-        <path d="M40 6 L18 50 M40 38 L10 86 M40 70 L2 120" fill="none" stroke="#DCE8F4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity=".78"/>
-        <path d="M33 54 Q40 60 47 54 M23 90 Q32 96 40 89 Q48 96 57 90" fill="none" stroke="#E9F1FA" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>
+        <rect x="35" y="114" width="10" height="26" fill="#0B1D22"/>
+        <path d="M40 6 L19 50 H61 Z" fill="#123038"/>
+        <path d="M40 38 L11 86 H69 Z" fill="#0F2A31"/>
+        <path d="M40 70 L3 120 H77 Z" fill="#0D252B"/>
+        <path d="M40 6 L19 50 M40 38 L11 86 M40 70 L3 120" fill="none" stroke="#EAE5D6" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" opacity=".82"/>
+        <path d="M34 56 Q40 61 46 56 M24 92 Q32 97 40 91 Q48 97 56 92" fill="none" stroke="#F4EFE2" stroke-width="3.2" stroke-linecap="round" opacity=".6"/>
       </symbol>
     </defs>
   </svg>
@@ -79,72 +79,60 @@
     <div class="aurora"></div>
     <div class="stars" id="stars"></div>
     <svg class="moon" viewBox="0 0 120 120" aria-hidden="true">
-      <circle cx="60" cy="60" r="52" fill="#F3E7D3" opacity=".07"/>
-      <circle cx="60" cy="60" r="38" fill="#F3E7D3" opacity=".1"/>
-      <path d="M74 22 A40 40 0 1 0 74 98 A31 31 0 1 1 74 22 Z" fill="#F6ECD9"/>
-      <circle cx="44" cy="52" r="5" fill="#D9CBAF" opacity=".55"/>
-      <circle cx="52" cy="74" r="3.4" fill="#D9CBAF" opacity=".45"/>
+      <circle cx="60" cy="60" r="54" fill="#F6EFDF" opacity=".05"/>
+      <circle cx="60" cy="60" r="40" fill="#F6EFDF" opacity=".07"/>
+      <path d="M76 20 A42 42 0 1 0 76 100 A33 33 0 1 1 76 20 Z" fill="#F6EFDF"/>
+      <circle cx="46" cy="52" r="5.2" fill="#D9CDB4" opacity=".5"/>
+      <circle cx="54" cy="76" r="3.6" fill="#D9CDB4" opacity=".42"/>
+      <circle cx="40" cy="68" r="2.4" fill="#D9CDB4" opacity=".4"/>
     </svg>
   </div>
 
   <canvas id="snowBack" class="snow snow--back" aria-hidden="true"></canvas>
   <div class="glow" aria-hidden="true"></div>
 
-  <header class="masthead">
-    <div class="stamp" aria-label="Полярная, 12 — новогодняя открытка">
-      <svg class="stamp__waves" viewBox="0 0 44 46" aria-hidden="true">
-        <path d="M2 12 q5.5 -6 11 0 t11 0 t11 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M2 23 q5.5 -6 11 0 t11 0 t11 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M2 34 q5.5 -6 11 0 t11 0 t11 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Полярная, 12 — новогодняя открытка">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 1.5 L14.3 9.7 L22.5 12 L14.3 14.3 L12 22.5 L9.7 14.3 L1.5 12 L9.7 9.7 Z" fill="currentColor"/>
       </svg>
-      <div class="stamp__box">
-        <span class="stamp__title">Полярная, 12</span>
-        <span class="stamp__sub">новогодняя открытка</span>
-      </div>
-    </div>
-  </header>
-
-  <div class="top-actions">
-    <button class="chip" id="giftOpen" type="button" aria-haspopup="dialog">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h14v8.5H3z M2 5h16v3H2z M10 5v11.5 M10 5C8 2 4.2 3 5.8 5 M10 5c2-3 5.8-2 4.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span class="brand__name">Полярная, 12</span>
+      <span class="brand__rule" aria-hidden="true"></span>
+      <span class="brand__sub">новогодняя открытка</span>
+    </a>
+    <button class="gift-link" id="giftOpen" type="button" aria-haspopup="dialog">
       <span>Подарить</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 L12 4 M5.5 4 H12 V10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <button class="chip chip--sound" id="soundToggle" type="button" aria-pressed="false" aria-label="Звук выключен. Включить звук">
-      <svg class="sound-icon" viewBox="0 0 20 20" aria-hidden="true">
-        <path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/>
-        <path class="sound-icon__off" d="M13 7l4 6 M17 7l-4 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-        <path class="sound-icon__on" d="M12.6 7.2q1.8 1.4 0 3.6q2.6 2.4 0 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-      </svg>
-      <span>Звук</span>
-    </button>
-  </div>
+  </header>
 
   <main class="stage" id="scene">
     <!-- Дальний план: холмы, ели, огоньки деревни -->
     <svg class="landscape landscape--back" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path d="M0 352 Q180 286 360 334 T720 326 T1080 314 T1440 344 V520 H0Z" fill="#15223A"/>
-      <path d="M0 414 Q240 356 480 400 T960 390 T1440 406 V520 H0Z" fill="#1B2B46"/>
-      <use href="#fir" x="-16" y="236" width="118" height="206"/>
-      <use href="#fir" x="78" y="282" width="92" height="160"/>
-      <use href="#fir" x="164" y="318" width="66" height="116"/>
-      <use href="#fir" x="1318" y="244" width="112" height="196"/>
-      <use href="#fir" x="1238" y="292" width="86" height="150"/>
-      <use href="#fir" x="1166" y="322" width="64" height="112"/>
+      <path d="M0 330 Q170 268 350 310 T720 300 T1080 288 T1440 318 V520 H0Z" fill="#17373D"/>
+      <path d="M0 402 Q240 344 500 388 T980 378 T1440 396 V520 H0Z" fill="#1E4349"/>
+      <use href="#fir" x="-24" y="226" width="126" height="220"/>
+      <use href="#fir" x="74" y="272" width="98" height="172"/>
+      <use href="#fir" x="160" y="308" width="72" height="126"/>
+      <use href="#fir" x="1130" y="312" width="66" height="116"/>
+      <use href="#fir" x="1304" y="232" width="118" height="208"/>
+      <use href="#fir" x="1234" y="282" width="90" height="158"/>
+      <use href="#fir" x="610" y="300" width="54" height="96"/>
       <g class="village">
-        <rect x="264" y="352" width="46" height="34" fill="#1D2D49"/>
-        <polygon points="258,352 287,330 316,352" fill="#263A5A"/>
-        <path d="M258 352 L287 330 L316 352" fill="none" stroke="#DCE8F4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
-        <rect x="274" y="362" width="8" height="9" fill="#FFC56E"/>
-        <rect x="292" y="362" width="8" height="9" fill="#FFC56E" opacity=".75"/>
-        <rect x="350" y="366" width="34" height="26" fill="#1A2944"/>
-        <polygon points="344,366 367,348 390,366" fill="#223656"/>
-        <path d="M344 366 L367 348 L390 366" fill="none" stroke="#DCE8F4" stroke-width="3.4" stroke-linecap="round" opacity=".7"/>
-        <rect x="360" y="374" width="7" height="8" fill="#FFC56E" opacity=".85"/>
-        <rect x="1134" y="358" width="38" height="28" fill="#1B2A45"/>
-        <polygon points="1128,358 1153,338 1178,358" fill="#233757"/>
-        <path d="M1128 358 L1153 338 L1178 358" fill="none" stroke="#DCE8F4" stroke-width="3.6" stroke-linecap="round" opacity=".75"/>
-        <rect x="1142" y="367" width="7" height="8" fill="#FFC56E"/>
-        <rect x="1158" y="367" width="7" height="8" fill="#FFC56E" opacity=".7"/>
+        <rect x="264" y="350" width="46" height="34" fill="#122C33"/>
+        <polygon points="256,352 287,328 318,352" fill="#22484F"/>
+        <path d="M256 352 L287 328 L318 352" fill="none" stroke="#EFE9DA" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+        <rect x="274" y="361" width="8" height="9" fill="#F3B24E"/>
+        <rect x="292" y="361" width="8" height="9" fill="#F3B24E" opacity=".75"/>
+        <rect x="350" y="366" width="34" height="26" fill="#112A30"/>
+        <polygon points="342,368 367,346 392,368" fill="#1F444B"/>
+        <path d="M342 368 L367 346 L392 368" fill="none" stroke="#EFE9DA" stroke-width="3.8" stroke-linecap="round" opacity=".78"/>
+        <rect x="360" y="374" width="7" height="8" fill="#F3B24E" opacity=".9"/>
+        <rect x="1134" y="356" width="38" height="28" fill="#122C33"/>
+        <polygon points="1126,358 1153,336 1180,358" fill="#22484F"/>
+        <path d="M1126 358 L1153 336 L1180 358" fill="none" stroke="#EFE9DA" stroke-width="4" stroke-linecap="round" opacity=".82"/>
+        <rect x="1142" y="365" width="7" height="8" fill="#F3B24E"/>
+        <rect x="1158" y="365" width="7" height="8" fill="#F3B24E" opacity=".75"/>
       </g>
     </svg>
 
@@ -153,90 +141,114 @@
       <svg class="house__art" viewBox="0 0 720 760" role="img" aria-label="Зимний дом с двенадцатью тёмными окнами, трубой и дверью">
         <!-- дым из трубы -->
         <g class="smoke" aria-hidden="true">
-          <circle class="smoke__p smoke__p--1" cx="553" cy="30" r="9"/>
-          <circle class="smoke__p smoke__p--2" cx="553" cy="30" r="12"/>
-          <circle class="smoke__p smoke__p--3" cx="553" cy="30" r="8"/>
+          <circle class="smoke__p smoke__p--1" cx="556" cy="34" r="9"/>
+          <circle class="smoke__p smoke__p--2" cx="556" cy="34" r="12"/>
+          <circle class="smoke__p smoke__p--3" cx="556" cy="34" r="8"/>
         </g>
 
+        <!-- труба (уходит за крышу) -->
+        <g class="house__chimney">
+          <rect x="524" y="80" width="60" height="176" fill="#1B383F"/>
+          <rect x="524" y="80" width="15" height="176" fill="#12292F" opacity=".75"/>
+          <path d="M524 120 H584 M524 162 H584 M524 204 H584" stroke="#0D2126" stroke-width="2.4" opacity=".6"/>
+          <rect x="516" y="68" width="76" height="17" rx="3" fill="#264A51"/>
+          <path d="M510 76 Q516 50 536 56 Q550 43 566 55 Q590 47 604 69 Q600 88 556 84 Q518 90 510 76 Z" fill="url(#gSnow)"/>
+        </g>
+
+        <!-- крыша-щипцы -->
+        <path d="M360 48 L8 250 H712 Z" fill="url(#gRoof)"/>
+        <path d="M360 52 L24 247 M360 52 L696 247" stroke="#3E6168" stroke-width="2" opacity=".5"/>
+        <path d="M212 144 H508 M164 178 H556 M118 212 H602" stroke="#0B1E23" stroke-width="2" opacity=".38"/>
+
+        <!-- снежная шапка на скатах -->
+        <g fill="none" stroke="url(#gSnow)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M360 46 L10 248"/>
+          <path d="M360 46 L710 248"/>
+        </g>
+        <g fill="#F5EFE1">
+          <circle cx="330" cy="78" r="11"/><circle cx="294" cy="98" r="9"/><circle cx="258" cy="118" r="12"/>
+          <circle cx="222" cy="138" r="9"/><circle cx="186" cy="158" r="11"/><circle cx="150" cy="178" r="9"/>
+          <circle cx="114" cy="198" r="12"/><circle cx="78" cy="218" r="10"/><circle cx="44" cy="238" r="10"/><circle cx="20" cy="247" r="8"/>
+          <circle cx="390" cy="78" r="11"/><circle cx="426" cy="98" r="9"/><circle cx="462" cy="118" r="12"/>
+          <circle cx="498" cy="138" r="9"/><circle cx="534" cy="158" r="11"/><circle cx="570" cy="178" r="9"/>
+          <circle cx="606" cy="198" r="12"/><circle cx="642" cy="218" r="10"/><circle cx="676" cy="238" r="10"/><circle cx="700" cy="247" r="8"/>
+        </g>
+        <ellipse cx="360" cy="40" rx="30" ry="17" fill="#F8F3E7"/>
+
+        <!-- карниз -->
+        <rect x="20" y="248" width="680" height="14" rx="4" fill="#E4D9C3"/>
+        <rect x="20" y="258" width="680" height="4" fill="#BFB39C" opacity=".7"/>
+
         <!-- стены -->
-        <rect x="55" y="228" width="610" height="462" rx="6" fill="url(#gHouse)"/>
-        <rect x="55" y="228" width="610" height="462" rx="6" fill="url(#siding)"/>
-        <rect x="55" y="246" width="18" height="444" fill="#152136"/>
-        <rect x="647" y="246" width="18" height="444" fill="#152136"/>
-        <rect x="55" y="248" width="610" height="12" fill="#152136"/>
-        <rect x="55" y="380" width="610" height="10" fill="#152136"/>
-        <rect x="55" y="516" width="610" height="10" fill="#152136"/>
-        <rect x="55" y="680" width="610" height="12" fill="#152136"/>
-        <path d="M73 250 H647 M73 382 H647 M73 518 H647" stroke="#46608A" stroke-width="1.4" opacity=".35"/>
+        <rect x="55" y="262" width="610" height="430" fill="url(#gHouse)"/>
+        <rect x="55" y="262" width="610" height="430" fill="url(#siding)"/>
+        <rect x="55" y="262" width="16" height="430" fill="#E4D9C3"/>
+        <rect x="649" y="262" width="16" height="430" fill="#E4D9C3"/>
+        <rect x="71" y="262" width="4" height="430" fill="#BFB39C" opacity=".65"/>
+        <rect x="645" y="262" width="4" height="430" fill="#BFB39C" opacity=".65"/>
+        <rect x="55" y="386" width="610" height="9" fill="#E4D9C3"/>
+        <rect x="55" y="393" width="610" height="3" fill="#BFB39C" opacity=".6"/>
+        <rect x="55" y="522" width="610" height="9" fill="#E4D9C3"/>
+        <rect x="55" y="529" width="610" height="3" fill="#BFB39C" opacity=".6"/>
+        <rect x="47" y="676" width="626" height="18" rx="3" fill="#12282E"/>
+        <rect x="47" y="676" width="626" height="5" fill="#E4D9C3" opacity=".8"/>
+
+        <!-- чердачное окошко в щипце -->
+        <g class="house__oculus">
+          <circle cx="360" cy="196" r="26" fill="#E4D9C3"/>
+          <circle cx="360" cy="196" r="21" fill="#0E2026"/>
+          <circle cx="360" cy="196" r="18.5" fill="#F6C46C" opacity=".9"/>
+          <path d="M339.5 196 H380.5 M360 175.5 V216.5" stroke="#E4D9C3" stroke-width="3.4"/>
+          <circle cx="360" cy="196" r="26" fill="none" stroke="#BFB39C" stroke-width="1.5" opacity=".5"/>
+        </g>
 
         <!-- пазы и подоконники окон (дорисовываются из JS) -->
         <g id="recesses"></g>
 
-        <!-- дверь с венком и тёплым окошком -->
+        <!-- дверь с венком и тёплым глазком -->
         <g class="house__door">
-          <path d="M306 692 V572 Q306 528 360 528 Q414 528 414 572 V692 Z" fill="#2B3F60"/>
-          <path d="M318 692 V575 Q318 543 360 543 Q402 543 402 575 V692 Z" fill="#1B2C48"/>
-          <path d="M326 618 H394 M326 664 H394" stroke="#132036" stroke-width="2" opacity=".7"/>
-          <circle class="house__door-window" cx="360" cy="584" r="15" fill="#FFD98A"/>
-          <path d="M345 584 H375 M360 569 V599" stroke="#2B3F60" stroke-width="3.2"/>
-          <circle cx="360" cy="632" r="17" fill="none" stroke="#2E5A4E" stroke-width="7"/>
-          <circle cx="351" cy="624" r="3.2" fill="#D24B3E"/>
-          <circle cx="368" cy="626" r="3.2" fill="#D24B3E"/>
-          <circle cx="359" cy="641" r="3" fill="#D24B3E"/>
-          <circle cx="370" cy="639" r="2.6" fill="#D24B3E"/>
-          <circle cx="390" cy="652" r="4.2" fill="#E8B45A"/>
-          <rect x="294" y="688" width="132" height="12" rx="4" fill="#DCE8F4"/>
-          <rect x="282" y="698" width="156" height="12" rx="4" fill="#C4D7EA"/>
+          <path d="M300 692 V574 Q300 520 360 520 Q420 520 420 574 V692 Z" fill="#E4D9C3"/>
+          <path d="M309 692 V576 Q309 530 360 530 Q411 530 411 576 V692 Z" fill="#B4462F"/>
+          <path d="M317 692 V578 Q317 540 360 540 Q403 540 403 578 V692 Z" fill="#A33B29"/>
+          <path d="M317 620 H403 M317 666 H403" stroke="#8A2E20" stroke-width="2" opacity=".7"/>
+          <circle cx="360" cy="582" r="19" fill="#E4D9C3"/>
+          <circle class="house__door-window" cx="360" cy="582" r="14.5" fill="#FFD98A"/>
+          <path d="M345.5 582 H374.5 M360 567.5 V596.5" stroke="#B4462F" stroke-width="2.6"/>
+          <circle cx="360" cy="640" r="17" fill="none" stroke="#2F6058" stroke-width="7.5"/>
+          <path d="M346 632 q6 -8 12 -2 M374 646 q-6 8 -12 2 M352 656 q2 -8 8 -5 M368 624 q-2 8 -8 5" fill="none" stroke="#3E756C" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="350" cy="632" r="3.2" fill="#D2523C"/>
+          <circle cx="368" cy="634" r="3.2" fill="#D2523C"/>
+          <circle cx="359" cy="650" r="3" fill="#D2523C"/>
+          <circle cx="371" cy="647" r="2.7" fill="#E0634B"/>
+          <circle cx="349" cy="643" r="2.5" fill="#E0634B"/>
+          <circle cx="396" cy="658" r="4.4" fill="#F3B24E"/>
+          <circle cx="396" cy="658" r="1.8" fill="#B4462F" opacity=".55"/>
+          <rect x="288" y="686" width="144" height="12" rx="3" fill="#DCD1BB"/>
+          <rect x="274" y="697" width="172" height="12" rx="4" fill="#F5EFE1"/>
+          <rect x="264" y="706" width="192" height="11" rx="5" fill="#D3E0DA"/>
         </g>
-
-        <!-- труба -->
-        <g class="house__chimney">
-          <rect x="524" y="62" width="58" height="182" fill="#172338"/>
-          <path d="M524 108 H582 M524 152 H582 M524 196 H582" stroke="#0F1A2C" stroke-width="2" opacity=".55"/>
-          <rect x="516" y="52" width="74" height="16" rx="4" fill="#22324D"/>
-          <path d="M510 60 Q516 39 534 44 Q548 33 562 44 Q584 37 598 58 Q596 73 556 70 Q520 75 510 60 Z" fill="url(#gSnow)"/>
-        </g>
-
-        <!-- крыша -->
-        <path d="M360 44 L14 250 L706 250 Z" fill="url(#gRoof)"/>
-        <path d="M360 44 L40 242 M360 44 L680 242" stroke="#4B668F" stroke-width="2" opacity=".3"/>
-        <!-- снежная шапка на скатах -->
-        <g fill="none" stroke="url(#gSnow)" stroke-width="26" stroke-linecap="round">
-          <path d="M360 40 L14 250"/>
-          <path d="M360 40 L706 250"/>
-        </g>
-        <g fill="#EDF4FB">
-          <circle cx="330" cy="78" r="11"/><circle cx="292" cy="99" r="9"/><circle cx="256" cy="121" r="12"/>
-          <circle cx="218" cy="143" r="9"/><circle cx="182" cy="165" r="11"/><circle cx="144" cy="187" r="9"/>
-          <circle cx="108" cy="209" r="12"/><circle cx="70" cy="231" r="10"/><circle cx="38" cy="247" r="9"/>
-          <circle cx="390" cy="78" r="11"/><circle cx="428" cy="99" r="9"/><circle cx="464" cy="121" r="12"/>
-          <circle cx="502" cy="143" r="9"/><circle cx="538" cy="165" r="11"/><circle cx="576" cy="187" r="9"/>
-          <circle cx="612" cy="209" r="12"/><circle cx="650" cy="231" r="10"/><circle cx="682" cy="247" r="9"/>
-        </g>
-        <ellipse cx="360" cy="38" rx="26" ry="15" fill="#F8F3EA"/>
-        <path d="M18 252 H702" stroke="#D7E4F2" stroke-width="5" stroke-linecap="round" opacity=".65"/>
 
         <!-- звёздочка на крыше -->
-        <line x1="360" y1="44" x2="360" y2="6" stroke="#2B3F60" stroke-width="4" stroke-linecap="round"/>
-        <path class="roof-star" id="roofStar" d="M360 -36 L366.5 -18.9 L384.7 -18 L370.5 -6.6 L375.3 11 L360 1 L344.7 11 L349.5 -6.6 L335.3 -18 L353.5 -18.9 Z" fill="#2E4364" stroke="#4C6A94" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="360" y1="48" x2="360" y2="28" stroke="#2E4E54" stroke-width="4" stroke-linecap="round"/>
+        <path class="roof-star" id="roofStar" d="M360 -12 L366 3 L381 5 L370 14 L374 30 L360 21 L346 30 L350 14 L339 5 L354 3 Z" fill="#2E4E54" stroke="#4F7378" stroke-width="2" stroke-linejoin="round"/>
 
         <!-- гирлянда по карнизу -->
         <g class="garland" aria-hidden="true">
-          <path class="garland__wire" d="M24 252 Q66 286 108 252 Q150 286 192 252 Q234 286 276 252 Q318 286 360 252 Q402 286 444 252 Q486 286 528 252 Q570 286 612 252 Q654 286 696 252" fill="none" stroke="#0E192C" stroke-width="3" stroke-linecap="round"/>
+          <path class="garland__wire" d="M20 258 Q63 292 106 258 Q149 292 192 258 Q235 292 278 258 Q321 292 364 258 Q407 292 450 258 Q493 292 536 258 Q579 292 622 258 Q665 292 708 258" fill="none" stroke="#0D2025" stroke-width="3" stroke-linecap="round"/>
           <g class="garland__bulbs">
-            <g class="garland__bulb" style="--i:0;--bulb:#FFE7B3"><rect x="63" y="264" width="6" height="6" rx="1.5" fill="#172338"/><circle cx="66" cy="273" r="6.5"/></g>
-            <g class="garland__bulb" style="--i:1;--bulb:#FFC56E"><rect x="147" y="264" width="6" height="6" rx="1.5" fill="#172338"/><circle cx="150" cy="273" r="6.5"/></g>
-            <g class="garland__bulb" style="--i:2;--bulb:#D24B3E"><rect x="231" y="264" width="6" height="6" rx="1.5" fill="#172338"/><circle cx="234" cy="273" r="6.5"/></g>
-            <g class="garland__bulb" style="--i:3;--bulb:#FFE7B3"><rect x="315" y="264" width="6" height="6" rx="1.5" fill="#172338"/><circle cx="318" cy="273" r="6.5"/></g>
-            <g class="garland__bulb" style="--i:4;--bulb:#FFC56E"><rect x="399" y="264" width="6" height="6" rx="1.5" fill="#172338"/><circle cx="402" cy="273" r="6.5"/></g>
-            <g class="garland__bulb" style="--i:5;--bulb:#D24B3E"><rect x="483" y="264" width="6" height="6" rx="1.5" fill="#172338"/><circle cx="486" cy="273" r="6.5"/></g>
-            <g class="garland__bulb" style="--i:6;--bulb:#FFE7B3"><rect x="567" y="264" width="6" height="6" rx="1.5" fill="#172338"/><circle cx="570" cy="273" r="6.5"/></g>
-            <g class="garland__bulb" style="--i:7;--bulb:#FFC56E"><rect x="651" y="264" width="6" height="6" rx="1.5" fill="#172338"/><circle cx="654" cy="273" r="6.5"/></g>
+            <g class="garland__bulb" style="--i:0;--bulb:#FFE7B3"><rect x="60" y="268" width="6" height="6" rx="1.5" fill="#1B383F"/><circle cx="63" cy="277" r="6.2"/></g>
+            <g class="garland__bulb" style="--i:1;--bulb:#F3B24E"><rect x="146" y="268" width="6" height="6" rx="1.5" fill="#1B383F"/><circle cx="149" cy="277" r="6.2"/></g>
+            <g class="garland__bulb" style="--i:2;--bulb:#D2523C"><rect x="232" y="268" width="6" height="6" rx="1.5" fill="#1B383F"/><circle cx="235" cy="277" r="6.2"/></g>
+            <g class="garland__bulb" style="--i:3;--bulb:#FFE7B3"><rect x="318" y="268" width="6" height="6" rx="1.5" fill="#1B383F"/><circle cx="321" cy="277" r="6.2"/></g>
+            <g class="garland__bulb" style="--i:4;--bulb:#F3B24E"><rect x="404" y="268" width="6" height="6" rx="1.5" fill="#1B383F"/><circle cx="407" cy="277" r="6.2"/></g>
+            <g class="garland__bulb" style="--i:5;--bulb:#D2523C"><rect x="490" y="268" width="6" height="6" rx="1.5" fill="#1B383F"/><circle cx="493" cy="277" r="6.2"/></g>
+            <g class="garland__bulb" style="--i:6;--bulb:#FFE7B3"><rect x="576" y="268" width="6" height="6" rx="1.5" fill="#1B383F"/><circle cx="579" cy="277" r="6.2"/></g>
+            <g class="garland__bulb" style="--i:7;--bulb:#F3B24E"><rect x="662" y="268" width="6" height="6" rx="1.5" fill="#1B383F"/><circle cx="665" cy="277" r="6.2"/></g>
           </g>
         </g>
 
         <!-- тёплый отсвет на снегу у дома -->
-        <ellipse class="house__warmth" cx="360" cy="716" rx="300" ry="42" fill="url(#gFlame)"/>
+        <ellipse class="house__warmth" cx="360" cy="724" rx="310" ry="36" fill="url(#gFlame)"/>
       </svg>
 
       <div class="house__windows" id="windows" role="group" aria-label="Двенадцать окон дома"></div>
@@ -244,93 +256,105 @@
 
     <!-- Передний план: сугробы, забор, ели -->
     <svg class="landscape landscape--front" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path d="M0 150 Q140 100 300 132 Q430 92 560 126 Q700 90 860 128 Q1020 96 1160 134 Q1300 108 1440 150 V340 H0Z" fill="#A9C0D9"/>
-      <path d="M0 152 Q140 102 300 134 Q430 94 560 128 Q700 92 860 130 Q1020 98 1160 136 Q1300 110 1440 152" fill="none" stroke="#EDF4FB" stroke-width="3" opacity=".6"/>
+      <path d="M0 140 Q140 96 300 126 Q430 88 560 120 Q700 86 860 122 Q1020 92 1160 128 Q1300 104 1440 142 V340 H0Z" fill="#8FADAF"/>
+      <path d="M0 142 Q140 98 300 128 Q430 90 560 122 Q700 88 860 124 Q1020 94 1160 130 Q1300 106 1440 144" fill="none" stroke="#EFE9DA" stroke-width="3" opacity=".4"/>
       <g class="fence">
-        <g fill="#16243B">
+        <g fill="#0F252A">
           <path d="M110 206 l10 -14 l10 14 v52 h-20 Z"/><path d="M150 200 l10 -14 l10 14 v58 h-20 Z"/><path d="M190 206 l10 -14 l10 14 v52 h-20 Z"/><path d="M230 201 l10 -14 l10 14 v57 h-20 Z"/><path d="M270 207 l10 -14 l10 14 v51 h-20 Z"/><path d="M310 202 l10 -14 l10 14 v56 h-20 Z"/>
         </g>
-        <g fill="#DCE8F4">
+        <g fill="#F3EDDF">
           <path d="M110 206 l10 -14 l10 14 q-10 6 -20 0 Z"/><path d="M150 200 l10 -14 l10 14 q-10 6 -20 0 Z"/><path d="M190 206 l10 -14 l10 14 q-10 6 -20 0 Z"/><path d="M230 201 l10 -14 l10 14 q-10 6 -20 0 Z"/><path d="M270 207 l10 -14 l10 14 q-10 6 -20 0 Z"/><path d="M310 202 l10 -14 l10 14 q-10 6 -20 0 Z"/>
         </g>
-        <rect x="104" y="228" width="236" height="7" fill="#1C2C47"/>
+        <rect x="104" y="228" width="236" height="7" fill="#122A30"/>
+        <rect x="104" y="226" width="236" height="3" rx="1.5" fill="#EDE7D8" opacity=".85"/>
       </g>
-      <use href="#fir" x="6" y="42" width="150" height="262"/>
-      <use href="#fir" x="1306" y="74" width="124" height="222"/>
-      <path d="M0 196 Q160 152 320 180 Q470 142 640 176 Q800 148 960 178 Q1120 146 1280 184 Q1370 168 1440 190 V340 H0Z" fill="#C9DBEC"/>
-      <path d="M0 198 Q160 154 320 182 Q470 144 640 178 Q800 150 960 180 Q1120 148 1280 186 Q1370 170 1440 192" fill="none" stroke="#F8FBFE" stroke-width="3" opacity=".65"/>
-      <path d="M0 244 Q180 210 360 238 Q540 206 720 236 Q900 208 1080 238 Q1260 214 1440 246 V340 H0Z" fill="#F0E9DC"/>
-      <path d="M0 246 Q180 212 360 240 Q540 208 720 238 Q900 210 1080 240 Q1260 216 1440 248" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".7"/>
+      <use href="#fir" x="-8" y="26" width="164" height="288"/>
+      <use href="#fir" x="1300" y="58" width="134" height="240"/>
+      <path d="M0 192 Q160 150 320 176 Q470 140 640 172 Q800 146 960 174 Q1120 144 1280 180 Q1370 164 1440 186 V340 H0Z" fill="#C2D3CC"/>
+      <path d="M0 194 Q160 152 320 178 Q470 142 640 174 Q800 148 960 176 Q1120 146 1280 182 Q1370 166 1440 188" fill="none" stroke="#F8F4E8" stroke-width="3" opacity=".6"/>
+      <path d="M0 240 Q180 208 360 234 Q540 204 720 232 Q900 206 1080 234 Q1260 212 1440 242 V340 H0Z" fill="#EFE9DA"/>
+      <path d="M0 242 Q180 210 360 236 Q540 206 720 234 Q900 208 1080 236 Q1260 214 1440 244" fill="none" stroke="#FCF9F0" stroke-width="3" opacity=".75"/>
     </svg>
 
     <!-- Ветка рябины слева -->
     <svg class="rowan" viewBox="0 0 220 300" aria-hidden="true">
-      <path d="M-10 286 Q34 226 72 184 Q104 148 150 96 Q176 68 208 46" fill="none" stroke="#3A2A22" stroke-width="9" stroke-linecap="round"/>
-      <path d="M72 184 Q92 138 102 94 M150 96 Q144 64 124 40 M104 148 Q132 152 168 138 M54 210 Q40 180 46 150" fill="none" stroke="#3A2A22" stroke-width="4.5" stroke-linecap="round"/>
-      <g fill="#F3E7D3" opacity=".92">
-        <path d="M40 224 Q56 208 72 186 Q64 206 52 224 Z"/>
-        <path d="M112 140 Q128 122 144 102 Q138 124 124 142 Z"/>
-        <path d="M152 86 Q172 64 196 50 Q180 72 162 88 Z"/>
-        <path d="M64 182 Q54 164 44 150 Q60 158 72 176 Z"/>
+      <path d="M-10 286 Q34 226 72 184 Q104 148 150 96 Q176 68 208 46" fill="none" stroke="#2C211C" stroke-width="9" stroke-linecap="round"/>
+      <path d="M72 184 Q92 138 102 94 M150 96 Q144 64 124 40 M104 148 Q132 152 168 138 M54 210 Q40 180 46 150" fill="none" stroke="#2C211C" stroke-width="4.5" stroke-linecap="round"/>
+      <g fill="#2F6058">
+        <path d="M44 218 Q60 204 74 188 Q66 208 54 224 Z"/>
+        <path d="M114 138 Q130 122 144 104 Q138 126 126 142 Z"/>
+        <path d="M156 84 Q174 64 196 52 Q180 72 164 88 Z"/>
+        <path d="M64 180 Q54 164 46 152 Q62 160 72 176 Z"/>
       </g>
       <g class="rowan__berries">
-        <g transform="translate(172 120)"><circle r="9" fill="#D24B3E"/><circle cx="-12" cy="10" r="8.5" fill="#C2403A"/><circle cx="6" cy="16" r="8" fill="#D24B3E"/><circle cx="-6" cy="27" r="7.5" fill="#B93A34"/><circle cx="14" cy="4" r="7" fill="#E05A4C"/></g>
-        <g transform="translate(120 192)"><circle r="8.5" fill="#D24B3E"/><circle cx="-13" cy="8" r="8" fill="#C2403A"/><circle cx="4" cy="15" r="7.5" fill="#D24B3E"/><circle cx="-7" cy="25" r="7" fill="#B93A34"/></g>
-        <g transform="translate(58 142)"><circle r="8" fill="#D24B3E"/><circle cx="-10" cy="11" r="7.5" fill="#C2403A"/><circle cx="7" cy="14" r="7" fill="#E05A4C"/></g>
-        <g transform="translate(104 78)"><circle r="7.5" fill="#D24B3E"/><circle cx="10" cy="10" r="7" fill="#C2403A"/><circle cx="-8" cy="13" r="6.5" fill="#B93A34"/></g>
-        <g transform="translate(196 64)"><circle r="7" fill="#D24B3E"/><circle cx="-9" cy="10" r="6.5" fill="#C2403A"/></g>
+        <g transform="translate(172 120)"><circle r="9" fill="#D2523C"/><circle cx="-12" cy="10" r="8.5" fill="#B8422F"/><circle cx="6" cy="16" r="8" fill="#D2523C"/><circle cx="-6" cy="27" r="7.5" fill="#A8382B"/><circle cx="14" cy="4" r="7" fill="#E0634B"/></g>
+        <g transform="translate(120 194)"><circle r="8.5" fill="#D2523C"/><circle cx="-13" cy="8" r="8" fill="#B8422F"/><circle cx="4" cy="15" r="7.5" fill="#D2523C"/><circle cx="-7" cy="25" r="7" fill="#A8382B"/></g>
+        <g transform="translate(58 142)"><circle r="8" fill="#D2523C"/><circle cx="-10" cy="11" r="7.5" fill="#B8422F"/><circle cx="7" cy="14" r="7" fill="#E0634B"/></g>
+        <g transform="translate(104 78)"><circle r="7.5" fill="#D2523C"/><circle cx="10" cy="10" r="7" fill="#B8422F"/><circle cx="-8" cy="13" r="6.5" fill="#A8382B"/></g>
+        <g transform="translate(196 64)"><circle r="7" fill="#D2523C"/><circle cx="-9" cy="10" r="6.5" fill="#B8422F"/></g>
       </g>
-      <g fill="#FBF6EC" opacity=".9">
+      <g fill="#F8F3E7" opacity=".92">
         <ellipse cx="168" cy="108" rx="13" ry="5" transform="rotate(-18 168 108)"/>
         <ellipse cx="116" cy="180" rx="11" ry="4.5" transform="rotate(-22 116 180)"/>
         <ellipse cx="88" cy="100" rx="9" ry="3.8" transform="rotate(-28 88 100)"/>
+        <ellipse cx="124" cy="40" rx="8" ry="3.4" transform="rotate(-30 124 40)"/>
       </g>
     </svg>
 
     <!-- Фонарь справа -->
     <svg class="lamp" viewBox="0 0 120 300" aria-hidden="true">
-      <circle cx="60" cy="86" r="54" fill="url(#gFlame)" opacity=".75"/>
-      <rect x="55" y="112" width="10" height="176" fill="#16243B"/>
-      <rect x="44" y="278" width="32" height="12" rx="4" fill="#1B2C47"/>
-      <path d="M38 62 L60 38 L82 62 Z" fill="#1D2E4A"/>
-      <path d="M38 62 L60 38 L82 62" fill="none" stroke="#E9F1FA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="42" y="62" width="36" height="46" rx="4" fill="#FFD98A"/>
-      <rect x="58" y="62" width="4" height="46" fill="#1D2E4A"/>
-      <rect x="42" y="82" width="36" height="4" fill="#1D2E4A"/>
-      <rect x="38" y="106" width="44" height="8" rx="3" fill="#1D2E4A"/>
+      <circle cx="60" cy="86" r="54" fill="url(#gFlame)" opacity=".8"/>
+      <rect x="55" y="112" width="10" height="176" fill="#0F252A"/>
+      <rect x="55" y="112" width="3.5" height="176" fill="#26474E" opacity=".8"/>
+      <rect x="44" y="278" width="32" height="12" rx="4" fill="#122B31"/>
+      <path d="M36 62 L60 36 L84 62 Z" fill="#153239"/>
+      <path d="M36 62 L60 36 L84 62" fill="none" stroke="#F3EDDF" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="42" y="62" width="36" height="46" rx="4" fill="#F6C46C"/>
+      <rect x="58" y="62" width="4" height="46" fill="#153239"/>
+      <rect x="42" y="82" width="36" height="4" fill="#153239"/>
+      <rect x="38" y="106" width="44" height="8" rx="3" fill="#153239"/>
+      <rect x="48" y="70" width="6" height="16" rx="3" fill="#FFF6E4" opacity=".55"/>
     </svg>
   </main>
 
   <canvas id="snowFront" class="snow snow--front" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
 
-  <section class="progress" id="progress" aria-label="Зажжено окон">
-    <p class="hint" id="hint">Зажгите окна</p>
-    <div class="progress__row">
-      <div class="progress__dots" id="progressDots" aria-hidden="true"></div>
-      <p class="progress__text" id="progressText" role="status" aria-live="polite">Зажжено 0 из 12</p>
-    </div>
-    <button class="btn btn--warm progress__letter" id="openLetter" type="button" hidden>
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9.5H3z M3 6l7 5 7-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
-      Открыть письмо
-    </button>
-  </section>
+  <!-- Левая колонка: заголовок и прогресс -->
+  <aside class="panel">
+    <div class="intro">
+      <p class="intro__kicker"><span class="intro__star" aria-hidden="true">✦</span> Зимняя история в двенадцати окнах</p>
+      <h1 class="intro__title">Зажгите<br>двенадцать окон</h1>
+      <p class="intro__lede">В каждом окне — своё маленькое пожелание. Зажгите все двенадцать, и дом проснётся, а письмо найдёт вас само.</p>
 
-  <!-- Бумажная записка с пожеланием -->
-  <aside class="note" id="note" role="status" aria-live="polite" hidden>
-    <button class="note__close" id="noteClose" type="button" aria-label="Закрыть пожелание">
-      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2.5l9 9 M11.5 2.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-    <div class="note__tape" aria-hidden="true"></div>
-    <span class="note__tag" id="noteTag">Окно 1 из 12</span>
-    <p class="note__wish" id="noteWish"></p>
-    <span class="note__meta" id="noteMeta"></span>
+      <!-- Бумажная записка с пожеланием (на десктопе — в колонке под заголовком, на узких экранах — внизу) -->
+      <aside class="note" id="note" role="status" aria-live="polite" hidden>
+        <button class="note__close" id="noteClose" type="button" aria-label="Закрыть пожелание">
+          <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2.5l9 9 M11.5 2.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="note__tape" aria-hidden="true"></div>
+        <span class="note__tag" id="noteTag">Окно 1 из 12</span>
+        <p class="note__wish" id="noteWish"></p>
+        <span class="note__meta" id="noteMeta"></span>
+      </aside>
+    </div>
+
+    <section class="progress" id="progress" aria-label="Зажжено окон">
+      <p class="progress__hint" id="hint">Зажгите окна</p>
+      <div class="progress__meter">
+        <div class="progress__dots" id="progressDots" aria-hidden="true"></div>
+        <p class="progress__text" id="progressText" role="status" aria-live="polite">Зажжено 0 из 12</p>
+      </div>
+      <button class="btn btn--primary progress__letter" id="openLetter" type="button" hidden>
+        Открыть письмо
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10 H16 M11 4.5 L16.5 10 L11 15.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
   </aside>
 
   <!-- Финал: письмо -->
-  <div class="modal" id="letterModal" hidden>
-    <div class="modal__backdrop" data-close></div>
-    <article class="letter paper" id="letterDialog" role="dialog" aria-modal="true" aria-labelledby="letterTitle" tabindex="-1">
+  <dialog class="modal" id="letterModal" aria-labelledby="letterTitle">
+    <article class="letter paper" id="letterDialog" tabindex="-1">
       <button class="icon-btn letter__close" type="button" data-close aria-label="Закрыть письмо">
         <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 3.5l11 11 M14.5 3.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
       </button>
@@ -340,7 +364,7 @@
         </defs>
         <circle cx="65" cy="65" r="55" fill="none" stroke="currentColor" stroke-width="2.6"/>
         <circle cx="65" cy="65" r="34" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 3.2"/>
-        <text font-size="9.6" font-family="Unbounded, sans-serif" font-weight="600" fill="currentColor" letter-spacing="1.2"><textPath href="#pmArc" startOffset="1%">ПОЛЯРНАЯ · 12 · НОВЫЙ ГОД ·</textPath></text>
+        <text font-size="9.2" font-family="Golos Text, sans-serif" font-weight="500" fill="currentColor" letter-spacing="1.3"><textPath href="#pmArc" startOffset="1%">ПОЛЯРНАЯ · 12 · НОВЫЙ ГОД ·</textPath></text>
         <path d="M65 48 L68.8 58.4 L80 58.8 L71.2 65.4 L74.4 76 L65 69.8 L55.6 76 L58.8 65.4 L50 58.8 L61.2 58.4 Z" fill="currentColor"/>
         <path d="M14 96 q7 -6 14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".65"/>
         <path d="M14 104 q7 -6 14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
@@ -351,7 +375,7 @@
       <p class="letter__body" id="letterBody"></p>
       <p class="letter__sign" id="letterSign"></p>
       <div class="letter__seal" aria-hidden="true">
-        <svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#C6473A"/><circle cx="23" cy="23" r="16" fill="none" stroke="#F3E7D3" stroke-width="1.3" opacity=".7"/><path d="M23 12 L26 19.4 L34 20 L28 25.2 L29.9 33 L23 28.8 L16.1 33 L18 25.2 L12 20 L20 19.4 Z" fill="#FFE7B3"/></svg>
+        <svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#B4462F"/><circle cx="23" cy="23" r="16" fill="none" stroke="#F6EFDF" stroke-width="1.3" opacity=".7"/><path d="M23 12 L26 19.4 L34 20 L28 25.2 L29.9 33 L23 28.8 L16.1 33 L18 25.2 L12 20 L20 19.4 Z" fill="#FFE7B3"/></svg>
       </div>
       <div class="letter__footer">
         <button class="btn btn--primary" id="letterShare" type="button">
@@ -363,12 +387,11 @@
       </div>
       <p class="letter__footnote">Полярная, 12 · <span id="letterDate"></span></p>
     </article>
-  </div>
+  </dialog>
 
   <!-- Диалог «Подарить» -->
-  <div class="modal modal--gift" id="giftModal" hidden>
-    <div class="modal__backdrop" data-close></div>
-    <section class="gift paper" id="giftDialog" role="dialog" aria-modal="true" aria-labelledby="giftTitle" tabindex="-1">
+  <dialog class="modal modal--gift" id="giftModal" aria-labelledby="giftTitle">
+    <section class="gift paper" id="giftDialog" tabindex="-1">
       <button class="icon-btn gift__close" type="button" data-close aria-label="Закрыть окно подарка">
         <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 3.5l11 11 M14.5 3.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
       </button>
@@ -403,7 +426,7 @@
         </div>
       </form>
     </section>
-  </div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

@@ -1,82 +1,81 @@
-import { FOCUSABLE, qsa, prefersReducedMotion } from './utils.js';
+// Контроллер нативного <dialog>: showModal() даёт top-layer, инертный фон
+// и закрытие по Escape; здесь — классы, фокус, обёртка Tab внутри панели и колбэки.
 
-// Общий каркас диалога: фокус-ловушка, Escape, возврат фокуса, плавное появление.
+import { FOCUSABLE, qsa } from './utils.js';
 
 export function createModal(modal, { onClose, onOpen } = {}) {
-  const panel = modal.querySelector('[role="dialog"]') || modal;
+  if (!modal) return { open() {}, close() {}, isOpen: false, panel: null };
+  const panel = modal.querySelector('.paper') || modal.querySelector('[role="dialog"]') || modal;
   let lastFocus = null;
-  let isOpen = false;
+  let silentClose = false;
 
-  function focusables() {
-    return qsa(FOCUSABLE, panel).filter((el) => el.offsetParent !== null || el === document.activeElement);
-  }
-
-  function onKeydown(event) {
-    if (!isOpen) return;
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      close();
-      return;
-    }
-    if (event.key !== 'Tab') return;
-    const items = focusables();
+  modal.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || !modal.open) return;
+    const items = qsa(FOCUSABLE, panel).filter((el) => el.offsetParent !== null);
     if (!items.length) {
       event.preventDefault();
-      panel.focus();
+      panel.focus({ preventScroll: true });
       return;
     }
     const first = items[0];
     const last = items[items.length - 1];
     const active = document.activeElement;
-    if (event.shiftKey && (active === first || !panel.contains(active))) {
+    const inside = panel.contains(active);
+    if (event.shiftKey && (active === first || !inside)) {
       event.preventDefault();
       last.focus();
-    } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
+    } else if (!event.shiftKey && (active === last || !inside)) {
       event.preventDefault();
       first.focus();
     }
+  });
+
+  function focusTarget(focus) {
+    if (focus && typeof focus.focus === 'function') return focus;
+    return panel;
   }
 
-  modal.addEventListener('keydown', onKeydown);
   modal.addEventListener('click', (event) => {
-    if (event.target.closest('[data-close]')) close();
+    if (event.target === modal || event.target.closest('[data-close]')) close();
+  });
+
+  modal.addEventListener('close', () => {
+    document.body.classList.toggle('is-modal-open', Boolean(document.querySelector('dialog[open]')));
+    const wasSilent = silentClose;
+    silentClose = false;
+    if (lastFocus && document.contains(lastFocus) && !document.querySelector('dialog[open]')) {
+      // нативный <dialog> обычно возвращает фокус сам; страхуемся для вложенных сценариев
+      if (!wasSilent) lastFocus.focus({ preventScroll: true });
+    }
+    lastFocus = null;
+    if (!wasSilent) onClose?.();
   });
 
   function open({ focus } = {}) {
-    if (isOpen) return;
-    isOpen = true;
+    if (modal.open) return;
     lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    modal.hidden = false;
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else modal.setAttribute('open', '');
     document.body.classList.add('is-modal-open');
     onOpen?.();
-    requestAnimationFrame(() => {
-      modal.classList.add('is-open');
-      const target = focus || focusables()[0] || panel;
-      target.focus({ preventScroll: true });
-    });
+    focusTarget(focus).focus({ preventScroll: true });
   }
 
   function close({ silent = false } = {}) {
-    if (!isOpen) return;
-    isOpen = false;
-    modal.classList.remove('is-open');
-    const finish = () => {
-      modal.hidden = true;
-      document.body.classList.toggle('is-modal-open', !!document.querySelector('.modal.is-open'));
-      if (!silent) onClose?.();
-      if (lastFocus && document.contains(lastFocus)) {
-        lastFocus.focus({ preventScroll: true });
-      }
-    };
-    if (prefersReducedMotion()) finish();
-    else window.setTimeout(finish, 320);
+    if (!modal.open) return;
+    if (silent) silentClose = true;
+    if (typeof modal.close === 'function') modal.close();
+    else {
+      modal.removeAttribute('open');
+      modal.dispatchEvent(new Event('close'));
+    }
   }
 
   return {
     open,
     close,
     get isOpen() {
-      return isOpen;
+      return modal.open;
     },
     panel,
   };
