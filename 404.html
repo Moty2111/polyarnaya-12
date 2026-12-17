@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Страница занесена снегом — Полярная, 12</title>
+  <meta name="theme-color" content="#101827">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: 'Unbounded'; font-weight: 600; font-display: swap; src: url('./assets/fonts/unbounded-600-cyr.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: 'Unbounded'; font-weight: 600; font-display: swap; src: url('./assets/fonts/unbounded-600-lat.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Lora'; font-style: italic; font-weight: 500; font-display: swap; src: url('./assets/fonts/lora-italic-500-cyr.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+    @font-face { font-family: 'Lora'; font-style: italic; font-weight: 500; font-display: swap; src: url('./assets/fonts/lora-italic-500-lat.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 24px; color: #f3e7d3; font-family: system-ui, 'Segoe UI', sans-serif; background: radial-gradient(110% 75% at 50% 104%, #2b4064 0%, transparent 62%), linear-gradient(180deg, #091120, #101827 46%, #1a2942); }
+    .card { position: relative; width: min(520px, 100%); padding: 38px 32px 34px; text-align: center; }
+    .snowcap { position: absolute; left: 50%; top: -26px; width: 220px; height: 44px; transform: translateX(-50%); background: radial-gradient(60px 26px at 20% 60%, #f3e7d3 98%, transparent), radial-gradient(90px 34px at 50% 45%, #f8f2e7 98%, transparent), radial-gradient(56px 24px at 82% 62%, #e6eff8 98%, transparent); filter: drop-shadow(0 6px 8px rgba(0,0,0,.3)); }
+    .frame { border: 1.5px solid rgba(243,231,211,.4); border-radius: 16px; padding: 34px 26px 30px; background: rgba(12,20,36,.5); box-shadow: 0 24px 60px rgba(2,6,14,.45); }
+    .stamp { margin: 0 0 14px; font-family: 'Unbounded', system-ui, sans-serif; font-weight: 600; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: #ffc56e; }
+    h1 { margin: 0 0 12px; font-family: 'Unbounded', system-ui, sans-serif; font-weight: 600; font-size: clamp(1.5rem, 5vw, 2.1rem); line-height: 1.15; }
+    p { margin: 0 auto 22px; max-width: 34ch; font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 1.1rem; line-height: 1.55; color: #e6dccb; }
+    a { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 24px; border-radius: 999px; background: linear-gradient(180deg, #ffd98e, #ffb75c); color: #2a1a0e; font-weight: 600; text-decoration: none; box-shadow: 0 8px 22px rgba(232,146,63,.35); }
+    a:hover { transform: translateY(-1px); }
+    a:focus-visible { outline: 3px solid #ffc56e; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="snowcap" aria-hidden="true"></div>
+    <div class="frame">
+      <p class="stamp">Полярная, 12</p>
+      <h1>Эта страница занесена снегом</h1>
+      <p>Но дом на Полярной, 12 стоит на месте — окна ждут, чтобы их зажгли.</p>
+      <a href="./">Вернуться к дому</a>
+    </div>
+  </main>
+</body>
+</html>

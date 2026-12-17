@@ -1,0 +1,413 @@
+/* ---------- Сцена ---------- */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-house);
+  overflow: hidden;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.snow--back {
+  z-index: var(--z-back-snow);
+}
+
+.snow--front {
+  z-index: var(--z-front-snow);
+}
+
+.glow {
+  position: fixed;
+  inset: 0;
+  z-index: 46;
+  pointer-events: none;
+  background: radial-gradient(430px circle at var(--mx) var(--my), rgba(255, 197, 110, 0.16), rgba(255, 197, 110, 0.05) 42%, transparent 70%);
+}
+
+.landscape {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.landscape--back {
+  bottom: 0;
+  height: 62%;
+  z-index: var(--z-hills);
+  transform: translate3d(var(--par-x), calc(var(--par-y) + 6px), 0) scale(1.025);
+}
+
+.landscape--front {
+  bottom: -1px;
+  height: 45%;
+  z-index: 40;
+}
+
+/* ---------- Дом ---------- */
+.house-wrap {
+  position: absolute;
+  left: 50%;
+  top: 47.5%;
+  width: var(--house-w);
+  aspect-ratio: 720 / 760;
+  z-index: var(--z-house);
+  transform: translate(calc(-50% + var(--par-x) * 0.35), calc(-50% + var(--par-y) * 0.35));
+  transition: transform 0.5s var(--ease-out-soft), top 0.5s var(--ease-out-soft);
+}
+
+.house__art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 26px 32px rgba(3, 7, 16, 0.55));
+}
+
+.house__warmth {
+  opacity: calc(var(--lit) * 0.5);
+  transition: opacity 0.9s var(--ease-out-soft);
+  pointer-events: none;
+}
+
+.house__door-window {
+  filter: drop-shadow(0 0 7px rgba(255, 208, 130, 0.9));
+}
+
+/* Дым из трубы */
+.smoke__p {
+  fill: #a9bfd9;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: smokeRise 6s linear infinite;
+  transition: fill 0.8s;
+}
+
+.smoke__p--1 {
+  animation-delay: 0s;
+}
+
+.smoke__p--2 {
+  animation-delay: -2s;
+}
+
+.smoke__p--3 {
+  animation-delay: -4s;
+}
+
+/* Звезда на крыше */
+.roof-star {
+  transform-box: view-box;
+  transform-origin: 360px -10px;
+  transition: fill 0.7s var(--ease-out-soft), stroke 0.7s;
+}
+
+/* Гирлянда */
+.garland__wire {
+  transition: stroke 0.8s;
+}
+
+.garland__bulb circle {
+  fill: #32476a;
+  stroke: #4b658c;
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 0.5s, stroke 0.5s, filter 0.5s;
+}
+
+.garland__bulb rect {
+  opacity: 0.55;
+  transition: opacity 0.5s;
+}
+
+/* ---------- Окна ---------- */
+.house__windows {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+}
+
+.window {
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  border: clamp(1.5px, 0.42vmin, 3px) solid #3b2a21;
+  border-radius: 2px;
+  background: #0b1324;
+  overflow: visible;
+  cursor: pointer;
+  appearance: none;
+  box-shadow: 0 3px 0 rgba(4, 8, 18, 0.55), inset 0 0 0 1px rgba(185, 205, 227, 0.12);
+  transition:
+    transform 0.4s var(--ease-spring),
+    box-shadow 0.5s var(--ease-out-soft),
+    border-color 0.4s;
+  touch-action: manipulation;
+}
+
+.window__glass {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 1px;
+  background: linear-gradient(160deg, #1b2a46 0%, #0d1628 60%, #0a1120 100%);
+}
+
+.window .scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.08) translateY(4%);
+  transition: opacity 0.7s var(--ease-out-soft), transform 0.9s var(--ease-out-soft);
+}
+
+.window__frost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.92;
+  transition: opacity 0.7s var(--ease-out-soft);
+  background:
+    radial-gradient(circle at 14% 16%, rgba(214, 232, 248, 0.55) 0 8%, transparent 9%),
+    radial-gradient(circle at 88% 84%, rgba(214, 232, 248, 0.45) 0 10%, transparent 11%),
+    radial-gradient(circle at 86% 12%, rgba(214, 232, 248, 0.35) 0 6%, transparent 7%),
+    linear-gradient(135deg, rgba(185, 205, 227, 0.42) 0%, rgba(185, 205, 227, 0.08) 38%, transparent 55%, rgba(185, 205, 227, 0.28) 100%);
+}
+
+.window__frost::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: center / 78% auto no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23D6E8F8' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M50 8V92M14 29l72 42M86 29L14 71'/%3E%3Cpath d='M50 20l-8-8M50 20l8-8M50 80l-8 8M50 80l8 8M20 36l-2-11M24 38l10-5M80 64l2 11M76 62l-10 5M80 36l-2 11M76 38l-10-5M20 64l2 11M24 62l10 5'/%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.55;
+}
+
+.window__bars {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.window__bars::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 9%;
+  transform: translateX(-50%);
+  background: #2b1f19;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25), 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.window__bars::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 8%;
+  transform: translateY(-50%);
+  background: #2b1f19;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.window:hover,
+.window:focus-visible {
+  z-index: 2;
+  border-color: #8a6240;
+  transform: scale(1.05);
+  box-shadow: 0 0 0 2px rgba(255, 197, 110, 0.22), 0 0 20px rgba(255, 197, 110, 0.22), 0 3px 0 rgba(4, 8, 18, 0.55);
+}
+
+.window:hover .window__frost,
+.window:focus-visible .window__frost {
+  opacity: 0.2;
+}
+
+.window.is-lit {
+  z-index: 1;
+  border-color: #6c4527;
+  box-shadow: 0 0 18px 3px rgba(255, 197, 110, 0.55), 0 0 52px 14px rgba(255, 170, 80, 0.28), 0 3px 0 rgba(4, 8, 18, 0.55);
+}
+
+.window.is-lit .window__glass {
+  background: linear-gradient(180deg, #ffe7b3, #f5a857);
+}
+
+.window.is-lit .scene {
+  opacity: 1;
+  transform: none;
+}
+
+.window.is-lit .window__frost {
+  opacity: 0;
+}
+
+.window.is-lit .window__bars::before,
+.window.is-lit .window__bars::after {
+  background: #4a2e1f;
+  box-shadow: 1px 0 0 rgba(255, 220, 160, 0.22);
+}
+
+.window.is-just-lit {
+  animation: windowPop 0.75s var(--ease-spring);
+}
+
+.window.is-replay {
+  animation: windowReplay 0.6s var(--ease-out-soft);
+}
+
+/* ---------- Передний план ---------- */
+.fence {
+  opacity: 0.95;
+}
+
+.rowan {
+  position: absolute;
+  left: clamp(-30px, -1vw, 0px);
+  bottom: 6%;
+  width: clamp(130px, 17vw, 240px);
+  z-index: 42;
+  pointer-events: none;
+  transform-origin: 0% 100%;
+  animation: rowanSway 7s ease-in-out infinite alternate;
+  filter: drop-shadow(0 10px 12px rgba(4, 8, 18, 0.35));
+}
+
+.lamp {
+  position: absolute;
+  right: 5%;
+  bottom: 11%;
+  width: clamp(72px, 8vw, 118px);
+  z-index: 42;
+  pointer-events: none;
+  animation: lampFlicker 5s ease-in-out infinite alternate;
+}
+
+/* ---------- Финал ---------- */
+body.is-finale .roof-star {
+  fill: #ffe7b3;
+  stroke: #fff3da;
+  filter: drop-shadow(0 0 10px rgba(255, 214, 130, 0.95)) drop-shadow(0 0 26px rgba(255, 197, 110, 0.6));
+}
+
+body.is-finale:not(.is-finale-instant) .roof-star {
+  animation: roofStarIn 0.9s var(--ease-spring) both, roofStarPulse 2.6s 1s ease-in-out infinite alternate;
+}
+
+body.is-finale .garland__wire {
+  stroke: #3b2a22;
+}
+
+body.is-finale .garland__bulb circle {
+  fill: var(--bulb);
+  stroke: rgba(255, 247, 230, 0.75);
+  filter: drop-shadow(0 0 6px var(--bulb));
+}
+
+body.is-finale:not(.is-finale-instant) .garland__bulb circle {
+  animation: bulbOn 0.55s calc(0.18s + var(--i) * 0.085s) both;
+}
+
+body.is-finale .garland__bulb rect {
+  opacity: 0.85;
+}
+
+body.is-finale .smoke__p {
+  fill: #ffd98a;
+}
+
+body.is-finale .house__warmth {
+  opacity: 0.95;
+}
+
+body.is-finale .sky {
+  filter: saturate(1.1) brightness(1.07);
+}
+
+body.is-finale .landscape--back {
+  filter: brightness(1.1) sepia(0.1);
+}
+
+body.is-finale .lamp {
+  filter: drop-shadow(0 0 22px rgba(255, 197, 110, 0.55));
+}
+
+/* ---------- Адаптив ---------- */
+/* Невидимая зона нажатия вокруг окна — удобнее попадать пальцем */
+.window::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+@media (max-width: 700px) {
+  .house-wrap {
+    top: 45%;
+  }
+
+  body.note-open .house-wrap {
+    top: 41%;
+    transform: translate(calc(-50% + var(--par-x) * 0.35), calc(-50% + var(--par-y) * 0.35)) scale(0.88);
+  }
+
+  .landscape--back {
+    height: 66%;
+  }
+
+  .landscape--front {
+    height: 56%;
+  }
+
+  .rowan {
+    left: -16px;
+    bottom: 15%;
+    width: clamp(108px, 30vw, 168px);
+  }
+
+  .lamp {
+    right: 2%;
+    bottom: 20%;
+    width: clamp(54px, 15vw, 84px);
+  }
+}
+
+@media (max-width: 700px) and (max-height: 640px) {
+  .rowan {
+    bottom: 20%;
+    width: 96px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .house-wrap {
+    top: 50%;
+    left: 46%;
+  }
+
+  .landscape--front {
+    height: 52%;
+  }
+
+  .rowan {
+    display: none;
+  }
+
+  .lamp {
+    bottom: 16%;
+    width: 64px;
+  }
+}

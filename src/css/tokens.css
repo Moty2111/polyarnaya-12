@@ -1,0 +1,60 @@
+:root {
+  /* Палитра «Полярная, 12» */
+  --night: #101827;
+  --night-deep: #0b1220;
+  --night-2: #1a2438;
+  --night-3: #22314e;
+  --paper: #f3e7d3;
+  --paper-bright: #fff8ec;
+  --paper-dim: #e3d4ba;
+  --amber: #ffc56e;
+  --amber-core: #ffe7b3;
+  --amber-deep: #e8923f;
+  --rowan: #d24b3e;
+  --rowan-deep: #a83830;
+  --frost: #b9cde3;
+  --ink: #161d2a;
+  --ink-soft: #3d4557;
+  --ink-faint: #6b7286;
+
+  /* Типографика */
+  --font-display: 'Unbounded', 'Golos Text', system-ui, sans-serif;
+  --font-body: 'Golos Text', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+
+  /* Движение */
+  --ease-out-soft: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Слои */
+  --z-sky: 0;
+  --z-hills: 5;
+  --z-back-snow: 8;
+  --z-house: 20;
+  --z-front-snow: 50;
+  --z-ui: 60;
+  --z-note: 65;
+  --z-modal: 80;
+  --z-gift: 86;
+  --z-toast: 92;
+
+  /* Сцена */
+  --house-w: min(62vw, 68svh, 680px);
+  --mx: 50vw;
+  --my: 42vh;
+  --par-x: 0px;
+  --par-y: 0px;
+  --lit: 0;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --house-w: min(100vw, 52svh, 680px);
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --house-w: min(46vw, 88svh, 680px);
+  }
+}

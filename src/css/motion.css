@@ -1,0 +1,464 @@
+/* ---------- Небо и передний план ---------- */
+@keyframes twinkle {
+  from {
+    opacity: calc(var(--tw) * 0.35);
+    transform: scale(0.85);
+  }
+  to {
+    opacity: var(--tw);
+    transform: scale(1.12);
+  }
+}
+
+@keyframes auroraDrift {
+  from {
+    transform: translate3d(-4%, -2%, 0) rotate(-4deg) scale(1.05);
+  }
+  to {
+    transform: translate3d(4%, 2%, 0) rotate(3deg) scale(1.12);
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  18% {
+    opacity: 0.34;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-26px, -96px) scale(2.1);
+  }
+}
+
+@keyframes rowanSway {
+  from {
+    transform: rotate(-1.4deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes lampFlicker {
+  from {
+    opacity: 0.92;
+    filter: drop-shadow(0 10px 16px rgba(4, 8, 18, 0.4));
+  }
+  to {
+    opacity: 1;
+    filter: drop-shadow(0 10px 16px rgba(4, 8, 18, 0.4)) drop-shadow(0 0 18px rgba(255, 197, 110, 0.35));
+  }
+}
+
+/* ---------- Окна ---------- */
+@keyframes windowPop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.12);
+    filter: brightness(1.25);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes windowReplay {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.09);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ---------- Финал ---------- */
+@keyframes roofStarIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-40deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.25) rotate(8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes roofStarPulse {
+  from {
+    filter: drop-shadow(0 0 8px rgba(255, 214, 130, 0.85));
+  }
+  to {
+    filter: drop-shadow(0 0 16px rgba(255, 214, 130, 1)) drop-shadow(0 0 30px rgba(255, 197, 110, 0.6));
+  }
+}
+
+@keyframes bulbOn {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ---------- Анимации внутри зажжённых сценок ---------- */
+.window.is-lit .sc-steam {
+  animation: steamRise 3.2s ease-in-out infinite;
+}
+
+.window.is-lit .sc-steam--2 {
+  animation-delay: -1.2s;
+}
+
+.window.is-lit .sc-steam--3 {
+  animation-delay: -0.6s;
+}
+
+.window.is-lit .sc-steam--4 {
+  animation-delay: -1.9s;
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.window.is-lit .sc-cat__tail {
+  animation: tailSway 3.4s ease-in-out infinite alternate;
+  transform-box: view-box;
+  transform-origin: 72px 85px;
+}
+
+@keyframes tailSway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+.window.is-lit .sc-cat__body {
+  animation: catBreathe 3.6s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@keyframes catBreathe {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(1.05);
+  }
+}
+
+.window.is-lit .sc-orn {
+  animation: ornGlow 2.4s ease-in-out infinite alternate;
+}
+
+.window.is-lit .sc-orn--2 {
+  animation-delay: -0.8s;
+}
+
+.window.is-lit .sc-orn--3 {
+  animation-delay: -1.6s;
+}
+
+@keyframes ornGlow {
+  from {
+    opacity: 0.62;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.window.is-lit .sc-star-top,
+.window.is-lit .sc-bulb {
+  animation: softTwinkle 2.4s ease-in-out infinite alternate;
+}
+
+.window.is-lit .sc-bulb {
+  animation-delay: -0.7s;
+}
+
+@keyframes softTwinkle {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.window.is-lit .sc-beam {
+  animation: beamFlicker 4s ease-in-out infinite alternate;
+}
+
+@keyframes beamFlicker {
+  from {
+    opacity: 0.16;
+  }
+  to {
+    opacity: 0.3;
+  }
+}
+
+.window.is-lit .sc-needles {
+  animation: knitRock 1.8s ease-in-out infinite alternate;
+  transform-box: view-box;
+  transform-origin: 50px 72px;
+}
+
+@keyframes knitRock {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+.window.is-lit .sc-bird {
+  animation: birdBob 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes birdBob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2.5px);
+  }
+}
+
+.window.is-lit .sc-flame {
+  animation: flameFlicker 1.5s ease-in-out infinite alternate;
+  transform-box: view-box;
+  transform-origin: 50px 55px;
+}
+
+@keyframes flameFlicker {
+  0% {
+    transform: scale(1, 1) rotate(-1.5deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(0.94, 1.06) rotate(1.5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.03, 0.96) rotate(-1deg);
+    opacity: 0.92;
+  }
+}
+
+.window.is-lit .sc-halo {
+  animation: haloFlicker 2.4s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes haloFlicker {
+  from {
+    opacity: 0.78;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.window.is-lit .sc-arm {
+  animation: waveArm 1.7s ease-in-out infinite alternate;
+  transform-box: view-box;
+  transform-origin: 56px 64px;
+}
+
+@keyframes waveArm {
+  from {
+    transform: rotate(3deg);
+  }
+  to {
+    transform: rotate(-16deg);
+  }
+}
+
+.window.is-lit .sc-guitar {
+  animation: guitarRock 1.4s ease-in-out infinite alternate;
+  transform-box: view-box;
+  transform-origin: 50px 80px;
+}
+
+@keyframes guitarRock {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
+.window.is-lit .sc-note {
+  animation: noteFloat 2.8s ease-in-out infinite;
+}
+
+.window.is-lit .sc-note--2 {
+  animation-delay: -1.3s;
+}
+
+@keyframes noteFloat {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px);
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, -14px);
+  }
+}
+
+.window.is-lit .sc-quill {
+  animation: quillWrite 2.4s ease-in-out infinite alternate;
+  transform-box: view-box;
+  transform-origin: 74px 78px;
+}
+
+@keyframes quillWrite {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+.window.is-lit .sc-star {
+  animation: starSpin 6s ease-in-out infinite alternate;
+  transform-box: view-box;
+  transform-origin: 50px 46px;
+}
+
+@keyframes starSpin {
+  from {
+    transform: rotate(-4deg) scale(1);
+  }
+  to {
+    transform: rotate(4deg) scale(1.04);
+  }
+}
+
+.window.is-lit .sc-dice {
+  animation: diceHop 3.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes diceHop {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  30% {
+    transform: translateY(-3px) rotate(6deg);
+  }
+}
+
+.window.is-lit .sc-dot {
+  animation: dotTwinkle 2.6s ease-in-out infinite alternate;
+}
+
+.window.is-lit .sc-dot--2 {
+  animation-delay: -0.9s;
+}
+
+.window.is-lit .sc-dot--3 {
+  animation-delay: -1.7s;
+}
+
+@keyframes dotTwinkle {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+/* ---------- Уважение к настройкам движения ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .aurora,
+  .smoke__p,
+  .rowan,
+  .lamp,
+  .star {
+    animation: none !important;
+  }
+
+  .star {
+    opacity: var(--tw);
+  }
+
+  .smoke__p {
+    opacity: 0.22;
+    transform: translate(-10px, -24px) scale(1.1);
+  }
+
+  .smoke__p--2 {
+    opacity: 0.16;
+    transform: translate(-18px, -44px) scale(1.4);
+  }
+
+  .smoke__p--3 {
+    opacity: 0.1;
+    transform: translate(-24px, -62px) scale(1.6);
+  }
+
+  .glow {
+    display: none;
+  }
+}
