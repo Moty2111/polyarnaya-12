@@ -47,10 +47,10 @@ function buildRecesses() {
   };
   HOUSE.windows.forEach((w) => {
     const g = make('g', {});
-    g.appendChild(make('rect', { x: w.x - 6, y: w.y - 6, width: w.w + 12, height: w.h + 12, rx: 4, fill: '#081418' }));
-    g.appendChild(make('rect', { x: w.x - 10, y: w.y + w.h + 3, width: w.w + 20, height: 9, rx: 3.5, fill: '#e0d2b8' }));
-    g.appendChild(make('rect', { x: w.x - 5, y: w.y + w.h - 1, width: w.w * 0.46, height: 5.5, rx: 2.75, fill: '#fbf6ec' }));
-    g.appendChild(make('rect', { x: w.x + w.w * 0.58, y: w.y + w.h + 1, width: w.w * 0.32, height: 4, rx: 2, fill: '#fbf6ec' }));
+    g.appendChild(make('rect', { x: w.x - 6, y: w.y - 6, width: w.w + 12, height: w.h + 12, rx: 4, fill: '#5C1F16' }));
+    g.appendChild(make('rect', { x: w.x - 10, y: w.y + w.h + 3, width: w.w + 20, height: 9, rx: 3.5, fill: '#5C1F16' }));
+    g.appendChild(make('rect', { x: w.x - 5, y: w.y + w.h - 1, width: w.w * 0.46, height: 5.5, rx: 2.75, fill: '#F3B24E' }));
+    g.appendChild(make('rect', { x: w.x + w.w * 0.58, y: w.y + w.h + 1, width: w.w * 0.32, height: 4, rx: 2, fill: '#F3B24E' }));
     group.appendChild(g);
   });
 }

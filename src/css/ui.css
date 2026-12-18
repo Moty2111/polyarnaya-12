@@ -271,25 +271,25 @@
 }
 
 .btn--primary {
-  background: linear-gradient(180deg, #ffd690, #f1ab4c);
-  color: #2a1a0c;
-  box-shadow: 0 10px 24px rgba(160, 98, 36, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  background: linear-gradient(180deg, #e0634b, #c6473a);
+  color: #2b1210;
+  box-shadow: 0 10px 24px rgba(122, 42, 32, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .btn--primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 13px 28px rgba(160, 98, 36, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow: 0 13px 28px rgba(122, 42, 32, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .btn--ghost {
-  border-color: rgba(23, 39, 43, 0.26);
+  border-color: rgba(246, 239, 223, 0.35);
   background: transparent;
-  color: var(--ink);
+  color: #f6efdf;
 }
 
 .btn--ghost:hover {
-  border-color: rgba(23, 39, 43, 0.5);
-  background: rgba(23, 39, 43, 0.055);
+  border-color: rgba(246, 239, 223, 0.6);
+  background: rgba(246, 239, 223, 0.08);
 }
 
 .btn:active {
@@ -304,15 +304,15 @@
   height: 36px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(23, 39, 43, 0.2);
+  border: 1px solid rgba(246, 239, 223, 0.4);
   background: transparent;
-  color: var(--ink);
+  color: #f6efdf;
   transition: background 0.2s, border-color 0.2s, transform 0.25s var(--ease-spring);
 }
 
 .icon-btn:hover {
-  border-color: rgba(23, 39, 43, 0.48);
-  background: rgba(23, 39, 43, 0.06);
+  border-color: rgba(246, 239, 223, 0.7);
+  background: rgba(246, 239, 223, 0.1);
   transform: rotate(6deg);
 }
 
@@ -457,14 +457,14 @@ dialog.modal::backdrop {
   position: relative;
   flex: none;
   margin: auto;
-  color: var(--ink);
+  color: #f6efdf;
   border-radius: 4px;
   background:
-    radial-gradient(120% 80% at 10% 0%, rgba(255, 255, 255, 0.6), transparent 55%),
-    linear-gradient(180deg, #fffaef 0%, #f7ecd8 58%, #efe0c7 100%);
+    radial-gradient(120% 80% at 10% 0%, rgba(255, 255, 255, 0.16), transparent 55%),
+    linear-gradient(180deg, #c6473a 0%, #a8382b 58%, #8f2f24 100%);
   box-shadow:
     0 36px 90px rgba(2, 6, 8, 0.62),
-    inset 0 2px 0 rgba(255, 255, 255, 0.7);
+    inset 0 2px 0 rgba(255, 255, 255, 0.22);
 }
 
 .paper::before {
@@ -521,8 +521,8 @@ dialog[open] .letter {
   z-index: 1;
   width: clamp(70px, 12vw, 100px);
   height: auto;
-  color: #b4462f;
-  opacity: 0.78;
+  color: #ffe7b3;
+  opacity: 0.85;
   transform: rotate(9deg);
   mix-blend-mode: multiply;
   pointer-events: none;
@@ -536,7 +536,7 @@ dialog[open] .letter {
   font-size: 0.68rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--rowan-deep);
+  color: #ffe7b3;
 }
 
 .letter__title {
@@ -547,7 +547,7 @@ dialog[open] .letter {
   font-size: clamp(1.95rem, 5.2vw, 3.05rem);
   line-height: 1.02;
   letter-spacing: -0.008em;
-  color: var(--ink);
+  color: #f6efdf;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
@@ -557,17 +557,17 @@ dialog[open] .letter {
   align-items: center;
   gap: 10px;
   margin: 18px 0 20px;
-  color: var(--rowan);
+  color: #f3b24e;
 }
 
 .letter__rule span {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(23, 39, 43, 0.24));
+  background: linear-gradient(90deg, transparent, rgba(246, 239, 223, 0.3));
 }
 
 .letter__rule span:last-child {
-  background: linear-gradient(90deg, rgba(23, 39, 43, 0.24), transparent);
+  background: linear-gradient(90deg, rgba(246, 239, 223, 0.3), transparent);
 }
 
 .letter__rule svg {
@@ -582,7 +582,7 @@ dialog[open] .letter {
   font-weight: 500;
   font-size: clamp(1.04rem, 2.1vw, 1.22rem);
   line-height: 1.64;
-  color: #2b3d3f;
+  color: #f6efdf;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -594,7 +594,7 @@ dialog[open] .letter {
   font-weight: 500;
   font-size: clamp(1rem, 2vw, 1.14rem);
   line-height: 1.45;
-  color: var(--ink);
+  color: #fff6e4;
   text-align: right;
   overflow-wrap: anywhere;
 }
@@ -618,7 +618,7 @@ dialog[open] .letter {
   gap: 10px;
   margin-top: 22px;
   padding-top: 18px;
-  border-top: 1px dashed rgba(23, 39, 43, 0.2);
+  border-top: 1px dashed rgba(246, 239, 223, 0.25);
 }
 
 .letter__footer .btn {
@@ -632,7 +632,7 @@ dialog[open] .letter {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   text-align: center;
-  color: var(--ink-faint);
+  color: #e4d9c3;
 }
 
 /* Окно «Подарить» */
@@ -670,7 +670,7 @@ dialog[open] .gift {
   font-size: 0.66rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--rowan-deep);
+  color: #ffe7b3;
 }
 
 .gift__title {
@@ -681,7 +681,7 @@ dialog[open] .gift {
   font-size: clamp(1.75rem, 4vw, 2.25rem);
   line-height: 1.05;
   letter-spacing: -0.005em;
-  color: var(--ink);
+  color: #f6efdf;
 }
 
 .gift__lead {
@@ -689,7 +689,7 @@ dialog[open] .gift {
   max-width: 44ch;
   font-size: 0.92rem;
   line-height: 1.5;
-  color: var(--ink-soft);
+  color: #f6efdf;
 }
 
 .gift__row {
@@ -710,7 +710,7 @@ dialog[open] .gift {
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: #e4d9c3;
 }
 
 .field__label em {
@@ -740,7 +740,7 @@ dialog[open] .gift {
 
 .field__input:focus {
   outline: none;
-  border-color: #c98433;
+  border-color: #f3b24e;
   background: #fffdf7;
   box-shadow: 0 0 0 3px rgba(243, 178, 78, 0.42);
 }
@@ -767,8 +767,8 @@ dialog[open] .gift {
 .gift__link {
   margin-top: 2px;
   font-size: 0.82rem;
-  color: var(--ink-soft);
-  background: rgba(23, 39, 43, 0.045);
+  color: #e4d9c3;
+  background: rgba(246, 239, 223, 0.08);
   cursor: text;
 }
 
